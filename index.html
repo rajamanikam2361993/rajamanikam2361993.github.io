@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2317131f'/%3E%3Cpath d='M23 49V16h11.500a9.5 9.5 0 0 1 0 19H23M34 35l10 14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 41C20 33 45 24 55 26' fill='none' stroke='%2317131f' stroke-width='9'/%3E%3Cpath d='M8 42C20 33 45 23 56 25.5' fill='none' stroke='%23ffa257' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-(function(){var on=!matchMedia('(prefers-reduced-motion:reduce)').matches;try{var c=localStorage.getItem('motion');if(c)on=c=='on'}catch(e){}if(on)document.documentElement.classList.add('m')})();
+(function(){var on=true;try{on=localStorage.getItem('motion')!='off'}catch(e){}if(on)document.documentElement.classList.add('m')})();
 </script>
 <style>
 :root{color-scheme:light dark;--a:light-dark(#f2f0ec,#161514);--b:light-dark(#e8e5df,#1e1c1b);--ink:light-dark(#211f1d,#f3f1ed);--soft:light-dark(#625d57,#b3ada5);--shape:light-dark(#fbfaf8,#383431);--key:light-dark(#2746c7,#a3b5ff);--deep:light-dark(#2746c7,#3d5ad6);--end:light-dark(#262321,#0f0e0d);--stage:light-dark(#dcd7ce,#2a2725);--bar:light-dark(#d9d4cb,#4a4642);--tint:light-dark(#e6eafb,#2a2f45);--line:light-dark(#bdb5a7,#57514b)}
@@ -87,7 +87,7 @@ html{scroll-behavior:auto}.m{scroll-behavior:smooth}
 /* Contact */
 footer{padding-top:clamp(40px,6vw,80px)}footer h2{font-size:clamp(40px,7vw,76px)}
 .open{max-width:32em;margin-top:18px;color:#cbc5bc;font-size:clamp(18px,2vw,21px)}
-.reach{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:clamp(32px,4vw,52px)}
+.reach{margin-bottom:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}.reach .go{grid-column:1/-1}.reach a:not(.go){padding:24px 60px 24px 24px}.reach a:not(.go) b{font-size:22px}.reach a:not(.go) svg{top:22px;right:20px;width:26px;height:26px}
 .reach a{position:relative;display:grid;gap:4px;background:#393430;color:#f3f1ed;text-decoration:none;border-radius:24px;padding:clamp(24px,3.400vw,40px) 72px clamp(24px,3.400vw,40px) clamp(24px,3.400vw,40px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .reach a:hover{transform:translateY(-6px)}.reach b{font-size:clamp(22px,2.800vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.15}.reach span{opacity:.82;font-size:clamp(14px,4vw,16px);margin-right:-44px;overflow-wrap:anywhere}
 .reach .go{background:#dfe6ff;color:#14204f}.reach svg{position:absolute;right:26px;top:clamp(24px,3.400vw,40px);width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -261,6 +261,8 @@ header,article{view-timeline:--sec block}
 <p class="open">I'm based in Hyderabad and open to program, technical program and product roles, especially in AI adoption and internal tools.</p>
 <div class="reach">
 <a class="go" href="https://www.linkedin.com/in/rajamanikamm" target="_blank" rel="noopener"><b>Connect on LinkedIn</b><span>linkedin.com/in/rajamanikamm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a href="mailto:rajamanikam2361993@gmail.com"><b>Email me on Gmail</b><span>rajamanikam2361993@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg></a>
+<a href="mailto:rajamanikamm@outlook.com"><b>Email me on Outlook</b><span>rajamanikamm@outlook.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg></a>
 <a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener"><b>See my GitHub</b><span>github.com/rajamanikam2361993</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 </div></footer>
@@ -455,7 +457,7 @@ root.classList.add('bh');h.style.transform='translate('+e.clientX+'px,'+e.client
 document.addEventListener('mouseleave',function(){root.classList.remove('bh')});
 })();
 
-// Motion button: anyone can stop or start the movement. Devices set to reduce motion start still.
+// Motion button: movement starts on for everyone. A visitor's own pause is remembered.
 (function(){
 var b=document.querySelector('.sw'),t=b.querySelector('span');
 function label(){t.textContent=moving()?'Pause motion':'Play motion';b.setAttribute('aria-label',t.textContent)}
