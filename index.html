@@ -182,7 +182,15 @@ header .dots{color:#8f8a86;outline-color:#ffa22e;column-rule-color:#f3d9b4}
 /* Background: length of each job, and the two degrees side by side. */
 .time h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .len{background:#ffc9a3;color:#2a1a10;font-size:18px;line-height:1;font-weight:600;letter-spacing:0;padding:9px 15px;border-radius:20px;white-space:nowrap}
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.edu p{background:#393430;border-radius:20px;padding:22px 24px}.edu b{display:block;font-size:20px;font-weight:600;line-height:1.3;color:#f3f1ed;margin-bottom:6px}
+/* Education: its own light section, no line. */
+.bg{padding-bottom:calc(clamp(56px,8vw,104px) + clamp(30px,5vw,64px))}
+.school{background:light-dark(#f7e7b8,#3a2f10);color:light-dark(#2a2210,#f7efd9)}
+.school .dots{color:light-dark(#a08a4a,#a8945a);outline-color:light-dark(#8a5a00,#ffcf5c);column-rule-color:light-dark(#c0703f,#e09a6b)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,48px)}
+.edu p{background:light-dark(#fffaf0,#54461c);border-radius:26px;padding:clamp(24px,3.4vw,38px);line-height:1.45}
+.edu svg{display:block;width:52px;height:52px;margin-bottom:20px;fill:none;stroke:light-dark(#8a5a00,#ffcf5c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.edu b{display:block;font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.015em;margin-bottom:8px;text-wrap:balance}
+footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding-top:clamp(64px,9vw,120px)}
 @media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
 /* Black hole on touch screens: fades in above the finger and out when it lifts. Holding does not select text while motion is on. */
 .touch .hole{display:block;opacity:0;transition:opacity .4s}.touch .hole.down{opacity:1;transition-duration:.15s}.touch .hole:not(.down) i{animation-play-state:paused}
@@ -273,13 +281,17 @@ header .dots{color:#8f8a86;outline-color:#ffa22e;column-rule-color:#f3d9b4}
 </div></article>
 
 <section class="bg" id="background"><div class="in">
-<h2>Background</h2>
+<h2>Work experience</h2>
 <ol class="time">
 <li><h3>2025 to 2026 <span class="len">1 year 8 months</span></h3><p>Ran operations and AI automation for early-stage D2C brand and airport retail businesses. I built HR and inventory systems and a sales leaderboard with AI coding tools. More than 100 staff used the tools over time.</p></li>
 <li><h3>2017 to 2025 <span class="len">8 years</span></h3><p>Amazon, Hyderabad. Finished as Program Manager II (Tech).</p></li>
 <li><h3>2015 to 2017 <span class="len">2 years</span></h3><p>Techr, Chennai. Scoped and delivered web applications for small businesses.</p></li>
-<li><h3>Education</h3><div class="edu"><p><b>Master of Business Administration (MBA)</b>Project Management (PM)</p><p><b>Bachelor of Engineering (BE)</b>Computer Science Engineering (CSE)</p></div></li>
 </ol>
+</div></section>
+
+<section class="bg school" id="education"><div class="in">
+<h2>Education</h2>
+<div class="edu"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5zM6 11.2V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8M22 9v6"/></svg><b>Master of Business Administration (MBA)</b>Project Management (PM)</p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5zM6 11.2V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.8M22 9v6"/></svg><b>Bachelor of Engineering (BE)</b>Computer Science Engineering (CSE)</p></div>
 </div></section>
 </main>
 <footer id="contact"><div class="in">
@@ -312,7 +324,7 @@ var L=box.offsetLeft,T=box.offsetTop,words=[],g=document.createRange();W=sec.off
 c.style.cssText='left:'+-L+'px;top:'+-T+'px;width:'+W+'px;height:'+H+'px';
 // Specks keep clear of the words and the graphics.
 if(hero){var o=c.getBoundingClientRect();box.querySelectorAll('h1,h2,p,.links a,.tiles4,.reach,.years').forEach(function(e){g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(r){words.push([r.left-o.left-16,r.top-o.top-8,r.right-o.left+16,r.bottom-o.top+8])})})}
-else box.querySelectorAll('.tag,h2,.role,.track,.parts>div,.time').forEach(function(e){words.push([L+e.offsetLeft-18,T+e.offsetTop-12,L+e.offsetLeft+e.offsetWidth+18,T+e.offsetTop+e.offsetHeight+12])});
+else box.querySelectorAll('.tag,h2,.role,.track,.parts>div,.time,.edu').forEach(function(e){words.push([L+e.offsetLeft-18,T+e.offsetTop-12,L+e.offsetLeft+e.offsetWidth+18,T+e.offsetTop+e.offsetHeight+12])});
 P=[];seed=hero?7919:104729;var n=Math.min(26000,Math.round(W*H/(hero?26:55)));
 for(var i=0;i<n;i++){
 var a=rnd()*W,b=rnd()*H,z=.55+rnd()*rnd()*1.9,o2=.35+rnd()*.6,t=rnd(),keep=rnd(),u=a/W,v=b/Math.min(H,900);
