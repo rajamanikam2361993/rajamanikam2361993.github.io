@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rajamanikam Manoharan</title>
+<meta name="description" content="Program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
+<meta property="og:title" content="Rajamanikam Manoharan">
+<meta property="og:description" content="Program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var on=!matchMedia('(prefers-reduced-motion:reduce)').matches;try{on=on||localStorage.getItem('motion')=='on'}catch(e){}if(on)document.documentElement.classList.add('m')})();
+</script>
+<style>
+:root{color-scheme:light dark;--a:light-dark(#f2f0ec,#161514);--b:light-dark(#e8e5df,#1e1c1b);--ink:light-dark(#211f1d,#f3f1ed);--soft:light-dark(#625d57,#b3ada5);--shape:light-dark(#fbfaf8,#383431);--key:light-dark(#2746c7,#a3b5ff);--deep:light-dark(#2746c7,#3d5ad6);--end:light-dark(#262321,#0f0e0d);--stage:light-dark(#dcd7ce,#2a2725);--bar:light-dark(#d9d4cb,#4a4642);--tint:light-dark(#e6eafb,#2a2f45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--a);color:var(--ink);font:18px/1.6 "Instrument Sans",Arial,sans-serif;overflow-x:clip}
+header,article,.bg,footer{padding-inline:max(6vw,22px)}
+.in{max-width:980px;margin-inline:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2{font-weight:600;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+header{padding-block:clamp(36px,6vw,80px) clamp(64px,10vw,136px)}
+.name{font-size:17px;font-weight:500}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.03;margin:clamp(56px,10vw,128px) 0 28px}
+.intro{max-width:32em;font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}
+.links a{padding-block:10px}
+a{color:var(--key);text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+article{padding-block:clamp(64px,10vw,128px)}
+article{background:var(--a)}article:nth-of-type(odd){background:var(--b)}
+main,article,.bg{position:relative}main{z-index:1}
+h2{font-size:clamp(30px,4.6vw,50px);max-width:17em}
+.role{color:var(--soft);margin-top:18px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:clamp(36px,5vw,64px)}
+h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.parts p+p{margin-top:14px}
+.won{grid-column:1/-1;margin-top:clamp(4px,1.5vw,20px)}
+.won h3{color:var(--key)}
+.won p{font-size:clamp(22px,2.9vw,30px);line-height:1.36;letter-spacing:-.012em;font-weight:500;max-width:29em;text-wrap:pretty}
+.rag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.6fr);grid-template-rows:repeat(4,auto);gap:8px 32px}
+.side{display:grid;gap:8px;grid-row:1/5;grid-template-rows:subgrid}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.b{background:var(--shape);border-radius:10px;padding:14px 8px;text-align:center;font-size:16px;line-height:1.3}
+.f{background:var(--deep);color:#fff}
+.one{grid-row:3/5;display:grid;place-items:center}
+.cap{font-size:16px;color:var(--soft);margin-bottom:6px;align-self:end}
+.arrow{width:28px;height:28px;color:var(--soft);grid-row:2/5;align-self:center}
+.bg,footer{background:var(--end);color:#f3f1ed}
+.bg{padding-block:clamp(64px,9vw,112px) 0}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:26px 32px;margin-top:clamp(32px,4vw,52px)}
+dt{font-weight:600}dd{color:#cbc5bc;max-width:36em}
+footer{padding-block:clamp(56px,8vw,96px)}
+footer p{max-width:30em;font-size:clamp(20px,2.4vw,24px);line-height:1.45}
+footer a{color:inherit}
+@media(max-width:760px){.parts{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:820px){.rag{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px}.side{grid-row:auto;grid-template-rows:none}.one{grid-row:auto}.arrow{grid-row:auto;transform:rotate(90deg);margin:0 auto}dl{grid-template-columns:minmax(0,1fr);gap:4px}dd{margin-bottom:20px}}
+/* Cursor effect: specks behind each section that move away from the pointer and drift back. The three colours are read by the script. */
+header,footer{position:relative}.in{position:relative;z-index:1}
+.dots{position:absolute;z-index:-1;pointer-events:none;color:light-dark(#8d8577,#9a9287);outline:0 none var(--key);column-rule:0 none light-dark(#c0703f,#e09a6b)}
+footer .dots,.bg .dots{color:#9a9287;outline-color:#a3b5ff;column-rule-color:#e09a6b}
+.sw{position:fixed;z-index:9;right:16px;bottom:16px;font:500 15px/1.3 "Instrument Sans",Arial,sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:22px;background:var(--ink);color:var(--a);cursor:pointer}.sw[hidden]{display:none}.sw:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+/* Motion graphics: one scene per case study, played by the scroll. The plain styles are the last frame, so the page reads the same with no animation. */
+.track{margin-top:clamp(36px,5vw,60px)}
+.m .pin::after{content:"";display:block;height:var(--run)}.m .pin .stage{position:sticky;top:var(--top)}
+.stage{margin:0;background:var(--stage);border-radius:clamp(20px,2.6vw,32px);padding:clamp(24px,4.6vw,56px) clamp(16px,4.6vw,56px)}
+.scene{font-size:16px;line-height:1.3}
+.foot{margin-top:clamp(16px,2.4vw,28px);font-size:15px;color:var(--soft)}
+.card{background:var(--shape);border-radius:16px;padding:20px}
+.ln{display:block;height:8px;border-radius:4px;background:var(--bar);margin-top:12px}.ln.s{width:62%}
+.btn{display:inline-block;background:var(--deep);color:#fff;border-radius:10px;padding:11px 20px;font-weight:500}
+.cur{position:absolute;width:26px;height:26px;fill:var(--ink);stroke:var(--shape);stroke-width:1.6}
+/* 1 */
+.pg{display:grid;place-items:center;width:26px;height:30px;border-radius:5px;background:#fff;color:#2746c7;font-size:15px;font-style:normal;font-weight:600;flex:none}
+.one{align-content:center;gap:10px;container-type:inline-size}.mix{display:flex;gap:8px}
+.row .f{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px}
+/* 2 */
+.help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lab{color:var(--soft);margin-bottom:18px}
+.meter{display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px 16px;align-items:center}
+.i{width:24px;height:24px;background:var(--ink);justify-self:center;flex:none}.i1{border-radius:50%}.i2{border-radius:5px}.i3{clip-path:polygon(50% 4%,100% 96%,0 96%);background:var(--key)}.i4{transform:rotate(45deg) scale(.78);border-radius:3px}
+.m{height:16px;border-radius:8px;background:light-dark(#b3ab9d,#5b5650);transform-origin:left}.m3{background:var(--deep)}
+.tiles{position:relative;height:210px;margin-block:4px 16px}
+.t{position:absolute;display:flex;align-items:center;justify-content:center;gap:16px;border-radius:12px;background:var(--a)}
+.t1{left:0;top:64%;width:31.4%;height:36%}.t2{left:34.3%;top:64%;width:31.4%;height:36%}.t4{left:68.6%;top:64%;width:31.4%;height:36%}.t3{left:0;top:0;width:100%;height:58%}
+.fix{white-space:nowrap}.cs{color:var(--soft)}
+/* 3 */
+.once{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,6vw,80px);align-items:center}
+.src{position:relative}.src .btn{margin-top:20px}.src .cur{left:84px;bottom:-4px}
+.pr{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 9px;border-radius:8px;background:var(--tint);color:var(--key);font-weight:600;margin-top:14px}
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pubs .card{padding:16px 14px;border-radius:12px}
+/* 4 */
+.roles{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.list{display:grid;gap:10px}
+.r{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:12px;min-height:56px}.r .ln{flex:1;margin:0;max-width:150px}.r b{margin-left:auto;font-weight:500;color:var(--soft);text-align:right}
+.r:not(.ok) .ln{opacity:.55}.r.ok b{color:var(--key)}.r.ok{box-shadow:0 0 0 2px var(--deep)}
+.mine{position:relative}.mine .btn{margin-top:22px}.mine .cur{left:92px;bottom:-4px}.mine p{font-weight:500}
+@media(max-width:700px){.help,.once,.roles{grid-template-columns:minmax(0,1fr)}.tiles{height:180px}.r{padding:12px 14px}}
+@media(max-width:380px){.scene{font-size:15px}.pubs{gap:8px}}
+@media screen{
+.m .an{animation:var(--n) 10s cubic-bezier(.3,0,.15,1) both paused;animation-delay:calc(var(--t,0)*-1s)}
+.aft{--n:aft}.mix .an:nth-child(1){--n:drop;--x:34px}.mix .an:nth-child(2){--n:drop2;--x:33cqi}.mix .an:nth-child(3){--n:drop3;--x:calc(-33cqi - 34px)}
+.row .pg{--n:land;--x:0px}.row :nth-child(2)>.pg{--n:land2}.row :nth-child(3)>.pg{--n:land3}
+.m1{--n:g1}.m2{--n:g2}.m3{--n:g3}.m4{--n:g4}
+.t1{--n:t1}.t2{--n:t2}.t3{--n:t3}.t4{--n:t4}.fix{--n:late}.cs{--n:later}
+.src .cur,.mine .cur{--n:point}.src .btn,.mine .btn{--n:press}
+.pubs .an{--n:out}.pubs .an:nth-child(2){--n:out2}.pubs .an:nth-child(3){--n:out3}.pubs .an:nth-child(4){--n:out4}.pubs .an:nth-child(5){--n:out5}.pubs .an:nth-child(6){--n:out6}
+.r b{--n:s1}.r:nth-child(2) b{--n:s2}.r:nth-child(3) b{--n:s3}.r:nth-child(4) b{--n:s4}.r.ok{--n:pick}.mine{--n:mine}
+}
+@keyframes aft{0%,38%{opacity:.28}46%,100%{opacity:1}}
+@keyframes drop{0%,6%{opacity:0;transform:translate(var(--x),-62px)}10%{opacity:1;transform:translate(var(--x),-62px)}22%,100%{opacity:1;transform:none}}
+@keyframes drop2{0%,10%{opacity:0;transform:translate(var(--x),-62px)}14%{opacity:1;transform:translate(var(--x),-62px)}26%,100%{opacity:1;transform:none}}
+@keyframes drop3{0%,14%{opacity:0;transform:translate(var(--x),-62px)}18%{opacity:1;transform:translate(var(--x),-62px)}30%,100%{opacity:1;transform:none}}
+@keyframes land{0%,46%{opacity:0;transform:translateY(-54px)}50%{opacity:1;transform:translateY(-54px)}60%,100%{opacity:1;transform:none}}
+@keyframes land2{0%,51%{opacity:0;transform:translateY(-54px)}55%{opacity:1;transform:translateY(-54px)}65%,100%{opacity:1;transform:none}}
+@keyframes land3{0%,56%{opacity:0;transform:translateY(-54px)}60%{opacity:1;transform:translateY(-54px)}70%,100%{opacity:1;transform:none}}
+@keyframes g1{0%,6%{transform:scaleX(0)}22%,100%{transform:none}}
+@keyframes g2{0%,9%{transform:scaleX(0)}26%,100%{transform:none}}
+@keyframes g3{0%,12%{transform:scaleX(0)}34%,100%{transform:none}}
+@keyframes g4{0%,15%{transform:scaleX(0)}28%,100%{transform:none}}
+@keyframes t1{0%,42%{left:0;top:0;width:48.5%;height:47%}56%,100%{left:0;top:64%;width:31.4%;height:36%}}
+@keyframes t2{0%,42%{left:51.5%;top:0;width:48.5%;height:47%}56%,100%{left:34.3%;top:64%;width:31.4%;height:36%}}
+@keyframes t3{0%,40%{left:0;top:53%;width:48.5%;height:47%}56%,100%{left:0;top:0;width:100%;height:58%}}
+@keyframes t4{0%,42%{left:51.5%;top:53%;width:48.5%;height:47%}56%,100%{left:68.6%;top:64%;width:31.4%;height:36%}}
+@keyframes late{0%,56%{opacity:0;max-width:0;padding-inline:0}60%{opacity:0;max-width:0;padding-inline:0}68%,100%{opacity:1;max-width:200px;padding-inline:20px}}
+@keyframes later{0%,68%{opacity:0}76%,100%{opacity:1}}
+@keyframes point{0%,14%{opacity:0;transform:translate(70px,50px)}18%{opacity:1}28%,31%{transform:none}33%{transform:scale(.86)}36%,60%{opacity:1;transform:none}70%,100%{opacity:1;transform:none}}
+@keyframes press{0%,31%{transform:none}33%{transform:scale(.94)}37%,100%{transform:none}}
+@keyframes out{0%,36%{opacity:0;transform:translate(var(--fx,-70%),var(--fy,0)) scale(.7)}50%,100%{opacity:1;transform:none}}
+@keyframes out2{0%,39%{opacity:0;transform:translate(var(--fx,-110%),var(--fy,0)) scale(.7)}53%,100%{opacity:1;transform:none}}
+@keyframes out3{0%,42%{opacity:0;transform:translate(var(--fx,-150%),var(--fy,0)) scale(.7)}56%,100%{opacity:1;transform:none}}
+@keyframes out4{0%,45%{opacity:0;transform:translate(var(--fx,-70%),var(--fy,0)) scale(.7)}59%,100%{opacity:1;transform:none}}
+@keyframes out5{0%,48%{opacity:0;transform:translate(var(--fx,-110%),var(--fy,0)) scale(.7)}62%,100%{opacity:1;transform:none}}
+@keyframes out6{0%,51%{opacity:0;transform:translate(var(--fx,-150%),var(--fy,0)) scale(.7)}65%,100%{opacity:1;transform:none}}
+@keyframes s1{0%,8%{opacity:0;transform:translateX(12px)}13%,100%{opacity:1;transform:none}}
+@keyframes s2{0%,17%{opacity:0;transform:translateX(12px)}22%,100%{opacity:1;transform:none}}
+@keyframes s3{0%,26%{opacity:0;transform:translateX(12px)}31%,100%{opacity:1;transform:none}}
+@keyframes s4{0%,35%{opacity:0;transform:translateX(12px)}40%,100%{opacity:1;transform:none}}
+@keyframes pick{0%,26%{box-shadow:0 0 0 2px transparent}31%,100%{box-shadow:0 0 0 2px var(--deep)}}
+@keyframes mine{0%,42%{opacity:0;transform:translateY(18px)}52%,100%{opacity:1;transform:none}}
+@keyframes point4{0%,54%{opacity:0;transform:translate(70px,50px)}58%{opacity:1}68%,71%{transform:none}73%{transform:scale(.86)}76%,100%{opacity:1;transform:none}}
+@keyframes press4{0%,71%{transform:none}73%{transform:scale(.94)}77%,100%{transform:none}}
+@media screen{.mine .cur{--n:point4}.mine .btn{--n:press4}}
+@media(max-width:700px){.pubs{--fx:0;--fy:-60%}}
+/* Parallax: each section drifts slower than the scroll while the next one slides over it, and its parts rise at different speeds. */
+@keyframes drift{to{transform:translateY(var(--drift))}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--d))}}
+@keyframes light{from{opacity:.2}}
+:root{--drift:clamp(90px,18vh,180px)}
+h2{--d:40px}.role{--d:56px}.parts>div{--d:72px}.parts>div:nth-child(2){--d:112px}.parts>.won{--d:96px}
+@media(max-width:760px){:root{--drift:clamp(60px,12vh,100px)}h2{--d:28px}.role{--d:36px}.parts>div,.parts>div:nth-child(2),.parts>.won{--d:52px}}
+@media screen{@supports (animation-timeline:view()){
+header,article{view-timeline:--sec block}
+.m header>.in,.m article>.in{animation:drift linear both;animation-timeline:--sec;animation-range:exit 0% exit 100%}
+.m h2,.m .role,.m .parts>div{animation:rise ease-out both;animation-timeline:view();animation-range:entry 0% cover 32%}
+.m .won p{animation:light linear both;animation-timeline:view();animation-range:entry 40% cover 45%}
+}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<p class="name">Rajamanikam Manoharan (Raj M), Hyderabad</p>
+<h1>Program manager for AI launches, customer <span style="white-space:nowrap">self-service</span> and internal tools</h1>
+<p class="intro">I spent eight years at Amazon, finishing as Program Manager II (Tech). Here are four pieces of work: what was going on, what I decided and what changed.</p>
+<p class="links"><a href="https://www.linkedin.com/in/rajamanikamm">linkedin.com/in/rajamanikamm</a><a href="https://github.com/rajamanikam2361993">github.com/rajamanikam2361993</a></p>
+</div></header>
+<main>
+
+<article><div class="in">
+<h2>Giving each organization its own AI source, so answers stopped mixing</h2>
+<p class="role">Product manager, one of my responsibilities at Amazon</p>
+<div class="track"><figure class="stage" aria-label="Before, three organizations shared one RAG and their content got mixed. After, each organization had its own, set up through the knowledge graph.">
+<div class="scene rag">
+<div class="side"><p class="cap">Before: everyone's content in one place</p><div class="row"><div class="b">Org A</div><div class="b">Org B</div><div class="b">Org C</div></div><div class="b f one">One shared RAG<div class="mix" aria-hidden="true"><i class="pg an">B</i><i class="pg an">C</i><i class="pg an">A</i></div></div></div>
+<svg class="arrow" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 17h27M19 6l11 11-11 11"/></svg>
+<div class="side aft an"><p class="cap">After: the question goes to the right one</p><div class="row"><div class="b">Org A</div><div class="b">Org B</div><div class="b">Org C</div></div><div class="row"><div class="b f">RAG A<i class="pg an" aria-hidden="true">A</i></div><div class="b f">RAG B<i class="pg an" aria-hidden="true">B</i></div><div class="b f">RAG C<i class="pg an" aria-hidden="true">C</i></div></div><div class="b">Knowledge graph</div></div>
+</div>
+</figure></div>
+<div class="parts">
+<div><h3>The situation</h3><p>Customers and Amazon teams needed clear, correct answers from a huge amount of content. We started with one central RAG, where the AI looks things up in our own content before it answers. In the beta, policies from different organizations were getting mixed up.</p></div>
+<div><h3>What I decided</h3><p>We could keep one or split it. I decided to split it, and got our stakeholders aligned before we deployed anything.</p><p>The split relied on a knowledge graph, a map of how our content is related. I was its product manager too. Engineering built the RAG.</p></div>
+<div class="won"><h3>What changed</h3><p>After more user testing and a wider beta, the answers got much better. We rolled it out in phases, and it was live across the teams by the time I left.</p></div>
+</div>
+</div></article>
+
+<article><div class="in">
+<h2>Letting customer contacts decide what comes first on a help page</h2>
+<p class="role">Program manager and product owner at Amazon</p>
+<div class="track"><figure class="stage" aria-label="Illustration: the product customers contact support about most moves to the front of the help page. Fixing it yourself comes first, then customer service.">
+<div class="scene help" aria-hidden="true">
+<div><p class="lab">What customers contacted us about</p><div class="meter"><i class="i i1"></i><i class="m m1 an" style="width:46%"></i><i class="i i2"></i><i class="m m2 an" style="width:68%"></i><i class="i i3"></i><i class="m m3 an"></i><i class="i i4"></i><i class="m m4 an" style="width:32%"></i></div></div>
+<div class="card"><p class="lab" style="margin-bottom:10px">Help page</p><div class="tiles"><div class="t t1 an"><i class="i i1"></i></div><div class="t t2 an"><i class="i i2"></i></div><div class="t t3 an"><i class="i i3"></i><span class="btn fix an">Fix it yourself</span></div><div class="t t4 an"><i class="i i4"></i></div></div><p class="cs an">Still stuck? Customer service</p></div>
+</div>
+<p class="foot">Illustration, not real data</p></figure></div>
+<div class="parts">
+<div><h3>The situation</h3><p>Amazon already had a central help page where customers could reach customer service. It needed a clear place for our many devices and services, so people could pick the one they were having trouble with. Each product team owned its own content, and something had to go front and center.</p></div>
+<div><h3>What I decided</h3><p>I proposed making devices and services a key part of that page. Customers would get a chance to fix the problem themselves first, and could still reach customer service from there.</p><p>For the order, I made the case with data on what customers were contacting us about, not what each team wanted.</p><p>We ran A/B tests for about two weeks, shared the findings and agreed it across the teams.</p></div>
+<div class="won"><h3>What changed</h3><p>It went live with the product I had proposed at the front. We tracked the drop in customer contacts through the year, and the savings counted toward every team's target, not only ours.</p></div>
+</div>
+</div></article>
+
+<article><div class="in">
+<h2>Writing help content once, not once for every country</h2>
+<p class="role">Amazon. I led the effort across the teams that owned the content.</p>
+<div class="track"><figure class="stage" aria-label="Illustration: one page is written once and published in one click. Each country's copy keeps the same words and shows its own price.">
+<div class="scene once" aria-hidden="true">
+<div class="src"><p class="lab">Written once</p><div class="card"><i class="ln" style="margin-top:0"></i><i class="ln"></i><i class="ln s"></i><span class="pr">Price</span></div><span class="btn an">Publish</span><svg class="cur an" viewBox="0 0 26 26"><path d="M5 3l15 9.5-6.8 1.6-3.4 6.4z"/></svg></div>
+<div><p class="lab">Right price in each country</p><div class="pubs"><div class="card an"><i class="ln" style="margin-top:0"></i><i class="ln s"></i><span class="pr">$</span></div><div class="card an"><i class="ln" style="margin-top:0"></i><i class="ln s"></i><span class="pr">€</span></div><div class="card an"><i class="ln" style="margin-top:0"></i><i class="ln s"></i><span class="pr">£</span></div><div class="card an"><i class="ln" style="margin-top:0"></i><i class="ln s"></i><span class="pr">₹</span></div><div class="card an"><i class="ln" style="margin-top:0"></i><i class="ln s"></i><span class="pr">¥</span></div><div class="card an"><i class="ln" style="margin-top:0"></i><i class="ln s"></i><span class="pr">kr</span></div></div></div>
+</div>
+</figure></div>
+<div class="parts">
+<div><h3>The situation</h3><p>We were in 21 marketplaces with many languages, and each one had its own copy. To change something, you edited one copy, then did it again for the next. It was very hard to keep everything up to date.</p></div>
+<div><h3>What I decided</h3><p>I proposed writing each piece once and reusing it everywhere, with rules for what differs by country, like a price.</p><p>If every team added its own rules, they would pile up, so we made sure one team owned them. We started small, with a few pieces of content.</p></div>
+<div class="won"><h3>What changed</h3><p>Before, we published separately for every country and language. After, you picked the ones you wanted, published in one click, then checked each page. We got approval to move all of the content.</p></div>
+</div>
+</div></article>
+
+<article><div class="in">
+<h2>Using AI agents for the reading, and keeping the decisions with me</h2>
+<p class="role">My own project, since October 2026. I set the requirements and AI coding agents wrote the code.</p>
+<div class="track"><figure class="stage" aria-label="Illustration: agents read a list of roles, skip some and note why, and draft one. I make the decision and press Submit myself.">
+<div class="scene roles" aria-hidden="true">
+<div><p class="lab">Agents read and screen</p><div class="list"><div class="card r "><i class="ln" style="width:130px"></i><b class="an">Skipped, reason noted</b></div><div class="card r "><i class="ln" style="width:100px"></i><b class="an">Skipped, reason noted</b></div><div class="card r ok an"><i class="ln" style="width:140px"></i><b class="an">Draft ready</b></div><div class="card r "><i class="ln" style="width:110px"></i><b class="an">Skipped, reason noted</b></div></div></div>
+<div class="mine an"><p class="lab" style="font-weight:400">I decide</p><div class="card"><i class="ln" style="margin-top:0"></i><i class="ln"></i><i class="ln s"></i></div><span class="btn an">Submit</span><svg class="cur an" viewBox="0 0 26 26"><path d="M5 3l15 9.5-6.8 1.6-3.4 6.4z"/></svg></div>
+</div>
+</figure></div>
+<div class="parts">
+<div><h3>The situation</h3><p>A job search at my level means dozens of alert emails a day and a long list of career sites. Most of the time goes to reading and copying, not to deciding.</p></div>
+<div><h3>What I decided</h3><p>The agents read, screen and draft. I make every decision and submit every application myself.</p><p>A resume can't claim anything that isn't in my CV, and no rule changes until I approve it.</p></div>
+<div class="won"><h3>What changed</h3><p>It checks more than 80 career sites and job feeds, and writes down why it skips a role. When something goes wrong, it's logged as a lesson, and automated tests run before any change goes live.</p></div>
+</div>
+</div></article>
+
+<section class="bg"><div class="in">
+<h2>Background</h2>
+<dl>
+<dt>2025 to 2026</dt><dd>Ran operations and AI automation for early-stage D2C brand and airport retail businesses. I built HR and inventory systems and a sales leaderboard with AI coding tools. More than 100 staff used the tools over time.</dd>
+<dt>2017 to 2025</dt><dd>Amazon, Hyderabad. Finished as Program Manager II (Tech).</dd>
+<dt>2015 to 2017</dt><dd>Techr, Chennai. Scoped and delivered web applications for small businesses.</dd>
+<dt>Education</dt><dd>Master of Business Administration (MBA) in Project Management (PM). Bachelor of Engineering (BE) in Computer Science Engineering (CSE).</dd>
+</dl>
+</div></section>
+</main>
+<footer><div class="in"><p>I'm based in Hyderabad and open to program, technical program and product roles, especially in AI adoption and internal tools. To get in touch, <a href="https://www.linkedin.com/in/rajamanikamm">message me on LinkedIn</a>.</p></div></footer>
+<button class="sw" type="button" hidden></button>
+<script>
+var root=document.documentElement;
+function moving(){return root.classList.contains('m')}
+
+// Cursor effect: specks in the background of every section are pushed away from the pointer, then drift back.
+document.querySelectorAll('header,article,.bg,footer').forEach(function(sec){
+var box=sec.querySelector('.in'),c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
+var hero=sec.matches('header,footer'),P=[],W=0,H=0,mx=0,my=0,vx=0,vy=0,on=false,busy=false,seen=!window.IntersectionObserver,seed;
+c.className='dots';c.setAttribute('aria-hidden','true');box.appendChild(c);
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function size(){
+if(!seen){c.width=c.height=0;return}
+var d=Math.min(2,devicePixelRatio||1,Math.sqrt(5e6/(W*H)));c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw(0,H)}
+function build(){
+var L=box.offsetLeft,T=box.offsetTop,words=[],g=document.createRange();W=sec.offsetWidth;H=sec.offsetHeight;
+c.style.cssText='left:'+-L+'px;top:'+-T+'px;width:'+W+'px;height:'+H+'px';
+// Specks keep clear of the words and the graphics.
+if(hero){var o=c.getBoundingClientRect();box.querySelectorAll('h1,p,a').forEach(function(e){g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(r){words.push([r.left-o.left-16,r.top-o.top-8,r.right-o.left+16,r.bottom-o.top+8])})})}
+else box.querySelectorAll('h2,.role,.track,.parts>div,dt,dd').forEach(function(e){words.push([L+e.offsetLeft-18,T+e.offsetTop-12,L+e.offsetLeft+e.offsetWidth+18,T+e.offsetTop+e.offsetHeight+12])});
+P=[];seed=hero?7919:104729;var n=Math.min(26000,Math.round(W*H/(hero?26:55)));
+for(var i=0;i<n;i++){
+var a=rnd()*W,b=rnd()*H,z=.55+rnd()*rnd()*1.9,o2=.35+rnd()*.6,t=rnd(),keep=rnd(),u=a/W,v=b/Math.min(H,900);
+var k=.5+.5*Math.sin(u*7+Math.sin(v*5)*1.6)*Math.cos(v*6-u*3);
+if(keep>.025+k*k*(hero?.06+.6*u*u:.1+.55*Math.pow(Math.abs(u-.5)*2,2)))continue;
+if(words.some(function(q){return a>q[0]&&a<q[2]&&b>q[1]&&b<q[3]}))continue;
+P.push({a:a,b:b,x:a,y:b,p:0,q:0,s:z,o:o2,t:t<.2?1:t<.3?2:0})}
+size()}
+function draw(from,to){
+if(!c.width)return;x.clearRect(0,from,W,to-from);var s=getComputedStyle(c),col=[s.color,s.outlineColor,s.columnRuleColor];
+for(var i=0;i<P.length;i++){var p=P[i];if(p.y<from-3||p.y>to+3)continue;x.globalAlpha=p.o;x.fillStyle=col[p.t];x.beginPath();x.arc(p.x,p.y,p.s,0,6.3);x.fill()}}
+function step(){
+if(!seen){busy=false;return}
+var R=Math.min(210,110+W*.08),top=-c.getBoundingClientRect().top,from=Math.max(0,top-250),to=Math.min(H,top+innerHeight+250),live=false;
+for(var i=0;i<P.length;i++){var p=P[i];if(p.b<from||p.b>to)continue;
+if(on){var dx=p.x-mx,dy=p.y-my,l=Math.sqrt(dx*dx+dy*dy)||1;if(l<R){var f=1-l/R;p.p+=dx/l*f*4.4+vx*f*.1;p.q+=dy/l*f*4.4+vy*f*.1}}
+p.p=(p.p+(p.a-p.x)*.02)*.88;p.q=(p.q+(p.b-p.y)*.02)*.88;p.x+=p.p;p.y+=p.q;
+if(Math.abs(p.p)+Math.abs(p.q)>.03)live=true}
+vx*=.8;vy*=.8;draw(from,to);if(live)requestAnimationFrame(step);else busy=false}
+function wake(){if(!busy&&moving()){busy=true;requestAnimationFrame(step)}}
+function at(e,first){var r=c.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;if(on&&!first){vx=Math.max(-40,Math.min(40,a-mx));vy=Math.max(-40,Math.min(40,b-my))}mx=a;my=b;on=true;wake()}
+function repaint(){draw(0,H)}
+sec.addEventListener('pointermove',function(e){at(e)},{passive:true});
+sec.addEventListener('pointerdown',function(e){at(e,true)},{passive:true});
+['pointerleave','pointercancel'].forEach(function(n){sec.addEventListener(n,function(){on=false;wake()})});
+if(!seen)new IntersectionObserver(function(es){var s=es[es.length-1].isIntersecting;if(s!=seen){seen=s;size()}},{rootMargin:'200px 0px'}).observe(sec);
+if(window.ResizeObserver)new ResizeObserver(build).observe(sec);else{addEventListener('resize',build);build()}
+if(document.fonts)document.fonts.ready.then(build);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);
+new MutationObserver(repaint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+});
+
+// Motion graphics: each panel holds still while the scroll plays its scene, forwards and backwards.
+(function(){
+var ends=[7.1,7.7,6.7,7.9],S=[].slice.call(document.querySelectorAll('.track')).map(function(t,i){return{t:t,f:t.firstElementChild,end:ends[i],now:null}}),busy=false,lw=0,lh=0;
+function measure(force){
+if(force!==true&&innerWidth==lw&&Math.abs(innerHeight-lh)<130)return;lw=innerWidth;lh=innerHeight;
+S.forEach(function(s){
+s.h=s.f.offsetHeight;s.pin=s.h<=innerHeight-16;s.top=Math.max(8,(innerHeight-s.h)/2);s.run=s.pin?Math.max(420,Math.min(820,innerHeight*.85)):0;
+s.t.classList.toggle('pin',s.pin);s.t.style.setProperty('--run',s.run+'px');s.t.style.setProperty('--top',s.top+'px')});wake()}
+function step(){
+busy=false;if(!moving())return;var live=false,v=innerHeight;
+S.forEach(function(s){
+var y=s.t.getBoundingClientRect().top,from=s.pin?s.top+v*.22:v*.72,to=s.pin?s.top-s.run*.86:Math.min(v*.12,v*.8-s.h);
+var g=.4+Math.max(0,Math.min(1,(from-y)/(from-to)))*(s.end-.4);
+if(s.now===null)s.now=g;s.now+=(g-s.now)*.16;if(Math.abs(g-s.now)<.004)s.now=g;else live=true;
+s.f.style.setProperty('--t',s.now.toFixed(3))});
+if(live)wake()}
+function wake(){if(!busy){busy=true;requestAnimationFrame(step)}}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(function(){measure(true)});
+new MutationObserver(function(){measure(true)}).observe(root,{attributes:true,attributeFilter:['class']});measure(true);
+})();
+
+// Parallax for browsers without scroll-driven CSS animations.
+(function(){
+if(CSS.supports('animation-timeline:view()'))return;
+var rise=[].slice.call(document.querySelectorAll('h2,.role,.parts>div')),secs=[].slice.call(document.querySelectorAll('header,article')),items=[],drift=0,queued=false;
+function clamp(n){return Math.max(0,Math.min(1,n))}
+function all(){return rise.concat(secs.map(function(s){return s.firstElementChild}))}
+function measure(){
+all().forEach(function(e){e.style.transform=moving()?'none':'';if(!moving())e.style.opacity=''});
+if(!moving()){items=[];return}
+var y=scrollY,v=innerHeight;
+drift=innerWidth<=760?Math.max(60,Math.min(100,v*.12)):Math.max(90,Math.min(180,v*.18));
+items=rise.map(function(e){var r=e.getBoundingClientRect();return{e:e,t:r.top+y,h:r.height,d:parseFloat(getComputedStyle(e).getPropertyValue('--d'))||40}})
+.concat(secs.map(function(s){var r=s.getBoundingClientRect();return{e:s.firstElementChild,t:r.top+y,h:r.height,s:true}}));
+draw()}
+function draw(){
+queued=false;var y=scrollY,v=innerHeight;
+items.forEach(function(i){
+if(i.s){var from=Math.max(i.t,i.t+i.h-v);i.e.style.transform='translateY('+clamp((y-from)/Math.min(i.h,v))*drift+'px)';return}
+var p=clamp((y+v-i.t)/((v+i.h)*.32));p=1-(1-p)*(1-p);i.e.style.opacity=p;i.e.style.transform='translateY('+(1-p)*i.d+'px)'})}
+addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',measure);addEventListener('load',measure);if(document.fonts)document.fonts.ready.then(measure);
+new MutationObserver(measure).observe(root,{attributes:true,attributeFilter:['class']});measure();
+})();
+
+// Devices set to reduce motion start still. This lets the visitor choose.
+(function(){
+var b=document.querySelector('.sw');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function label(){b.textContent=moving()?'Turn motion off':'Motion is off on this device. Turn it on'}
+b.hidden=false;label();b.onclick=function(){root.classList.toggle('m');try{localStorage.setItem('motion',moving()?'on':'off')}catch(e){}label()};
+})();
+</script>
+</body>
+</html>
