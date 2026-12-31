@@ -193,7 +193,7 @@ header .dots{color:#8f8a86;outline-color:#ffa22e;column-rule-color:#f3d9b4}
 footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding-top:clamp(64px,9vw,120px)}
 @media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
 /* Black hole on touch screens: fades in above the finger and out when it lifts. Holding does not select text while motion is on. */
-.touch .hole{display:block;opacity:0;transition:opacity .4s}.touch .hole.down{opacity:1;transition-duration:.15s}.touch .hole:not(.down) i{animation-play-state:paused}
+.touch .hole{display:block;opacity:0;transition:opacity .4s}.touch .hole.down{will-change:transform;opacity:1;transition-duration:.15s}.touch .hole:not(.down) i{animation-play-state:paused}
 @media(hover:none){.m body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.m section,.m article,.m header,.m footer{-webkit-touch-callout:none}.m a{-webkit-touch-callout:default}}
 </style>
 </head>
@@ -496,24 +496,32 @@ root.classList.add('bh');h.style.transform='translate('+e.clientX+'px,'+e.client
 document.addEventListener('mouseleave',function(){root.classList.remove('bh')});
 
 // Touch: it opens just above the finger. A swipe scrolls the page as usual. Hold still for a moment first and the finger steers it instead.
-var p=null,hold=0,free=false,sx=0,sy=0;
-function show(){if(!p)return;var y=Math.max(34,p.y-62);root.classList.remove('bh');root.classList.add('touch');h.classList.remove('on');h.classList.add('down');
-h.style.transform='translate('+p.x+'px,'+y+'px) scale('+(free?2:1.5)+')';document.dispatchEvent(new CustomEvent('hole',{detail:{clientX:p.x,clientY:y}}))}
-function hide(){clearTimeout(hold);p=null;free=false;h.classList.remove('down');document.dispatchEvent(new CustomEvent('hole'))}
+// Phones report the finger only a few times a second while the page scrolls, so its place is worked out for every frame:
+// the page moves with the finger, so the finger is at its last reported height minus what has scrolled since. Each new report corrects this gently.
+var p=null,hold=0,open=0,free=false,sx=0,sy=0,from=0,ex=0,ey=0,x=0,y=0,big=1.5,then=0,run=false,on=false;
+function finger(){return Math.max(0,Math.min(innerHeight,p.y-(scrollY-from)))}
+function report(t){p={x:t.clientX,y:t.clientY};from=scrollY;ex=x-p.x;ey=y-finger()}
+function frame(now){
+if(!p){run=false;return}
+var d=Math.min(50,now-then);then=now;ex*=Math.exp(-d/(free?30:110));ey*=Math.exp(-d/(free?30:90));big+=((free?2:1.5)-big)*(1-Math.exp(-d/70));
+x=p.x+ex;y=finger()+ey;
+if(on){var Y=Math.max(34,y-62);h.style.transform='translate3d('+x.toFixed(2)+'px,'+Y.toFixed(2)+'px,0) scale('+big.toFixed(3)+')';document.dispatchEvent(new CustomEvent('hole',{detail:{clientX:x,clientY:Y}}))}
+requestAnimationFrame(frame)}
+function show(){if(!p||on)return;on=true;root.classList.remove('bh');root.classList.add('touch');h.classList.remove('on');h.classList.add('down')}
+function hide(){clearTimeout(hold);clearTimeout(open);p=null;free=on=false;h.classList.remove('down');document.dispatchEvent(new CustomEvent('hole'))}
 document.addEventListener('touchstart',function(e){
 if(e.touches.length>1||!moving()){hide();return}
-var t=e.touches[0];p={x:sx=t.clientX,y:sy=t.clientY};free=false;clearTimeout(hold);
+var t=e.touches[0];x=sx=t.clientX;y=sy=t.clientY;free=false;big=1.5;report(t);clearTimeout(hold);clearTimeout(open);
 if(!e.target.closest('a,button'))hold=setTimeout(function(){free=true;show()},380);
-setTimeout(show,70)},{passive:true});
+open=setTimeout(show,70);if(!run){run=true;then=performance.now();requestAnimationFrame(frame)}},{passive:true});
 document.addEventListener('touchmove',function(e){
 if(!p||e.touches.length>1){hide();return}
-var t=e.touches[0];p={x:t.clientX,y:t.clientY};
+var t=e.touches[0];report(t);
 if(free){if(e.cancelable)e.preventDefault()}else if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>10)clearTimeout(hold);
 show()},{passive:false});
 document.addEventListener('touchend',function(e){if(free&&e.cancelable)e.preventDefault();hide()},{passive:false});
 document.addEventListener('touchcancel',hide,{passive:true});
 document.addEventListener('contextmenu',function(e){if(p&&moving()&&!e.target.closest('a'))e.preventDefault()});
-addEventListener('scroll',function(){if(p)show()},{passive:true});
 })();
 
 // Motion button: movement starts on for everyone. A visitor's own pause is remembered.
