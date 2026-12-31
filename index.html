@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rajamanikam Manoharan</title>
-<meta name="description" content="Program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
+<meta name="description" content="Ex-Amazon program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
 <meta property="og:title" content="Rajamanikam Manoharan">
-<meta property="og:description" content="Program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
+<meta property="og:description" content="Ex-Amazon program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
 <meta property="og:type" content="website">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2317131f'/%3E%3Cpath d='M23 49V16h11.500a9.5 9.5 0 0 1 0 19H23M34 35l10 14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 41C20 33 45 24 55 26' fill='none' stroke='%2317131f' stroke-width='9'/%3E%3Cpath d='M8 42C20 33 45 23 56 25.5' fill='none' stroke='%23ffa257' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -165,13 +165,31 @@ header,article{view-timeline:--sec block}
 .m .stage{animation:grow ease-out both;animation-timeline:view();animation-range:entry 0% cover 42%}
 .m h2,.m .role,.m .parts>div{animation:rise ease-out both;animation-timeline:view();animation-range:entry 0% cover 32%}
 }}
+/* First screen: dark ink and warm orange, in light and dark mode alike. */
+header{color-scheme:dark;background:linear-gradient(#141821,#1d222e);color:#f7f1e8;--soft:#c9c4bc;--key:#ffb04d}
+header .dots{color:#8f8a86;outline-color:#ffa22e;column-rule-color:#f3d9b4}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(48px,7vw,92px)}
+.top h1{margin:0 0 26px;font-size:clamp(34px,4.9vw,56px);line-height:1.07}
+.ex{display:block;color:#ffa22e;font-size:1.72em;line-height:1;letter-spacing:-.04em;margin-bottom:.14em;white-space:nowrap}
+.years{background:#ffa22e;color:#1a1610;border-radius:28px;padding:26px 28px 28px;display:grid;line-height:1.25}
+.years b{font-size:176px;font-weight:600;line-height:.86;letter-spacing:-.05em}.years strong{font-size:27px;font-weight:600;letter-spacing:-.02em;margin-top:14px}
+.years span{font-size:17px;font-weight:500;margin-top:14px;padding-top:14px;border-top:2px solid rgba(26,22,16,.28)}
+.tiles4 a{color-scheme:light}
+.reach i{font-style:normal;font-size:16px;opacity:.9}.reach a:not(.go) b{font-size:34px}
+.reach .red{background:#b3372a;color:#fff}.reach .blue{background:#1f5fae;color:#fff}.reach .red span,.reach .blue span{opacity:1}
+.reach a.red:not(.go) svg,.reach a.blue:not(.go) svg{width:44px;height:44px;stroke-width:1.8}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.top h1{font-size:clamp(31px,8.6vw,48px)}.years{grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center;padding:20px 24px;border-radius:24px}.years b{font-size:116px;grid-row:1/3}.years strong{font-size:23px;margin:0;align-self:end}.years span{margin-top:8px;padding-top:8px;align-self:start}}
 </style>
 </head>
 <body>
 <header><div class="in">
 <p class="name">Rajamanikam Manoharan (Raj M), Hyderabad</p>
-<h1>Program manager for AI launches, customer <span style="white-space:nowrap">self-service</span> and internal tools</h1>
-<p class="intro">I spent eight years at Amazon, finishing as Program Manager II (Tech). Here are four pieces of work: what was going on, what I decided and what changed.</p>
+<div class="top"><div>
+<h1><span class="ex">Ex-Amazon</span> program manager for AI launches, customer <span style="white-space:nowrap">self-service</span> and internal tools</h1>
+<p class="intro">Here are four pieces of work, three from my time at Amazon and one of my own: what was going on, what I decided and what changed.</p>
+</div>
+<p class="years"><b>8</b><strong>years at Amazon</strong><span>Finished as Program Manager II (Tech)</span></p>
+</div>
 <p class="links"><a href="https://www.linkedin.com/in/rajamanikamm">linkedin.com/in/rajamanikamm</a><a href="https://github.com/rajamanikam2361993">github.com/rajamanikam2361993</a></p>
 <nav class="tiles4" aria-label="Case studies"><a class="c1" href="#work-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M12 7c0 6-7.5 5-7.5 13M12 7c0 6 7.5 5 7.5 13"/></svg><b>Separate AI sources</b><span>Answers stopped mixing</span></a><a class="c2" href="#work-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><rect x="3" y="15" width="5" height="5" rx="1.500"/><rect x="9.500" y="15" width="5" height="5" rx="1.500"/><rect x="16" y="15" width="5" height="5" rx="1.500"/></svg><b>Help page order</b><span>Customer contacts decide</span></a><a class="c3" href="#work-3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="7" height="8" rx="1.500"/><path d="M10 12h4M14 12l3-6h4M14 12h7M14 12l3 6h4"/></svg><b>Write once</b><span>Publish to every country</span></a><a class="c4" href="#work-4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h5"/><path d="M13.500 16.500l2.800 2.800L21 13.500"/></svg><b>AI agents</b><span>I keep the decisions</span></a></nav>
 </div></header>
@@ -261,9 +279,9 @@ header,article{view-timeline:--sec block}
 <p class="open">I'm based in Hyderabad and open to program, technical program and product roles, especially in AI adoption and internal tools.</p>
 <div class="reach">
 <a class="go" href="https://www.linkedin.com/in/rajamanikamm" target="_blank" rel="noopener"><b>Connect on LinkedIn</b><span>linkedin.com/in/rajamanikamm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-<a href="mailto:rajamanikam2361993@gmail.com"><b>Email me on Gmail</b><span>rajamanikam2361993@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg></a>
-<a href="mailto:rajamanikamm@outlook.com"><b>Email me on Outlook</b><span>rajamanikamm@outlook.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg></a>
-<a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener"><b>See my GitHub</b><span>github.com/rajamanikam2361993</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a class="red" href="mailto:rajamanikam2361993@gmail.com"><i>Email me on</i><b>Gmail</b><span>rajamanikam2361993@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v9h18v-9l-9 6z"/><path d="M6.5 12V4h11v8M9.5 7.5h5M9.5 10.5h5"/></svg></a>
+<a class="blue" href="mailto:rajamanikamm@outlook.com"><i>Email me on</i><b>Outlook</b><span>rajamanikamm@outlook.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5v7H3zM12 3v7.5M8.5 7.5L12 11l3.5-3.5"/></svg></a>
+<a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener"><i>See my work on</i><b>GitHub</b><span>github.com/rajamanikam2361993</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 </div></footer>
 <button class="sw" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="w1" d="M2 12c2.5-5 5-5 7.500 0"/><path class="w2" d="M9.500 12c2.500 5 5 5 7.500 0"/><circle cx="19.500" cy="12" r="2.500"/></svg><span></span></button>
@@ -285,7 +303,7 @@ function build(){
 var L=box.offsetLeft,T=box.offsetTop,words=[],g=document.createRange();W=sec.offsetWidth;H=sec.offsetHeight;
 c.style.cssText='left:'+-L+'px;top:'+-T+'px;width:'+W+'px;height:'+H+'px';
 // Specks keep clear of the words and the graphics.
-if(hero){var o=c.getBoundingClientRect();box.querySelectorAll('h1,h2,p,.links a,.tiles4,.reach').forEach(function(e){g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(r){words.push([r.left-o.left-16,r.top-o.top-8,r.right-o.left+16,r.bottom-o.top+8])})})}
+if(hero){var o=c.getBoundingClientRect();box.querySelectorAll('h1,h2,p,.links a,.tiles4,.reach,.years').forEach(function(e){g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(r){words.push([r.left-o.left-16,r.top-o.top-8,r.right-o.left+16,r.bottom-o.top+8])})})}
 else box.querySelectorAll('.tag,h2,.role,.track,.parts>div,.time').forEach(function(e){words.push([L+e.offsetLeft-18,T+e.offsetTop-12,L+e.offsetLeft+e.offsetWidth+18,T+e.offsetTop+e.offsetHeight+12])});
 P=[];seed=hero?7919:104729;var n=Math.min(26000,Math.round(W*H/(hero?26:55)));
 for(var i=0;i<n;i++){
