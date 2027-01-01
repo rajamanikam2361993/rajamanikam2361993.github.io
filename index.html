@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-menu="stay" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -190,6 +190,27 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 /* Black hole on touch screens: fades in above the finger and out when it lifts. Holding does not select text while motion is on. */
 .touch .hole{display:block;opacity:0;transition:opacity .4s}.touch .hole.down{will-change:transform;opacity:1;transition-duration:.15s}
 @media(hover:none){.m body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.m section,.m article,.m header,.m footer{-webkit-touch-callout:none}.m a{-webkit-touch-callout:default}}
+/* Layout A: all four on one board. A card opens its story underneath. */
+.board{position:relative;background:light-dark(#f4f1ec,#1b1a19);border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding:clamp(40px,4.400vw,64px) max(4vw,16px) calc(clamp(56px,7vw,96px) + clamp(30px,5vw,64px))}
+.board .wide{max-width:1180px;margin-inline:auto}.board h2{max-width:none}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(20px,2.400vw,32px)}
+.pc{display:grid;grid-template-rows:auto auto 1fr;text-align:left;font:inherit;color:var(--ink);background:var(--band);border:0;border-radius:30px;padding:clamp(20px,2.100vw,28px);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pc:hover{transform:translateY(-5px)}.pc:focus-visible{outline:3px solid var(--key);outline-offset:4px}.pc[aria-expanded=true]{box-shadow:inset 0 0 0 4px var(--deep)}
+.pc .tag{justify-self:start;margin:0 0 16px}.pc strong{font-size:clamp(22px,2.300vw,29px);line-height:1.15;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.pc .sm{display:flex;gap:14px;align-items:center;align-self:end;margin-top:20px;font-size:16.500px;line-height:1.3;color:var(--soft)}.pc .cap2{flex:1}.pc .cap2{max-width:none}
+.pc .big{flex:none;font-size:clamp(40px,4.600vw,58px);line-height:1;font-weight:600;letter-spacing:-.045em;color:var(--key)}.pc .big.w{flex:0 0 10.5em;font-size:clamp(24px,2.300vw,29px);letter-spacing:-.025em;line-height:1.08}
+.pc .more{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff}.pc .more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.pc[aria-expanded=true] .more svg{transform:rotate(180deg)}
+article.shut{display:none}
+.back{display:inline-flex;align-items:center;min-height:48px;margin-top:34px;padding:0 24px;border:0;border-radius:24px;background:var(--deep);color:#fff;font:600 17px/1 "Instrument Sans",Arial,sans-serif;cursor:pointer}
+@media(max-width:700px){.four{grid-template-columns:minmax(0,1fr);gap:12px}.pc{border-radius:24px}.pc .tag{margin-bottom:14px}.pc .sm{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.pc .big{grid-column:1/-1}}
+article h2:focus{outline:none}
+@media (min-width:600px) and (max-width:1100px){.pc .sm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.pc .big{grid-column:1/-1}}
+.bk2{display:none}
+@media(max-width:700px){.bk1{display:none}.bk2{display:inline}
+.pc:hover{transform:none}.pc[aria-expanded=true]{box-shadow:none;border-radius:24px 24px 0 0}
+.four article{margin:-12px 0 0;padding:4px 20px 28px;border-radius:0 0 24px 24px;min-width:0}
+.four article .tag{display:none}.four article h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:700px){.four article{box-shadow:none}.m .four article>.in{animation:none}}
 /* Let's talk and the assistant at the bottom; the motion button sits at the top right. */
 .sw{top:16px;bottom:auto;right:16px;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center}.sw span{display:none}
 .dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;gap:10px}
@@ -234,27 +255,19 @@ footer .in{padding-bottom:64px}
 /* first screen: total years, smaller than the years at Amazon below it */
 .exp{display:grid;gap:12px;min-width:0}.exp p{margin:0}.overall{display:flex;align-items:center;gap:12px;padding:11px 20px;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(255,162,46,.55);color:#f6f2ec;line-height:1.2}
 .overall b{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#ffa22e}.overall span{font-size:17px;font-weight:500}
-/* Layout A: all four on one board. A card opens its story underneath. */
-.board{position:relative;background:light-dark(#f4f1ec,#1b1a19);border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding:clamp(40px,4.400vw,64px) max(4vw,16px) calc(clamp(56px,7vw,96px) + clamp(30px,5vw,64px))}
-.board .wide{max-width:1180px;margin-inline:auto}.board h2{max-width:none}
-.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(20px,2.400vw,32px)}
-.pc{display:grid;grid-template-rows:auto auto 1fr;text-align:left;font:inherit;color:var(--ink);background:var(--band);border:0;border-radius:30px;padding:clamp(20px,2.100vw,28px);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.pc:hover{transform:translateY(-5px)}.pc:focus-visible{outline:3px solid var(--key);outline-offset:4px}.pc[aria-expanded=true]{box-shadow:inset 0 0 0 4px var(--deep)}
-.pc .tag{justify-self:start;margin:0 0 16px}.pc strong{font-size:clamp(22px,2.300vw,29px);line-height:1.15;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
-.pc .sm{display:flex;gap:14px;align-items:center;align-self:end;margin-top:20px;font-size:16.500px;line-height:1.3;color:var(--soft)}.pc .cap2{flex:1}.pc .cap2{max-width:none}
-.pc .big{flex:none;font-size:clamp(40px,4.600vw,58px);line-height:1;font-weight:600;letter-spacing:-.045em;color:var(--key)}.pc .big.w{flex:0 0 10.5em;font-size:clamp(24px,2.300vw,29px);letter-spacing:-.025em;line-height:1.08}
-.pc .more{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff}.pc .more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.pc[aria-expanded=true] .more svg{transform:rotate(180deg)}
-article.shut{display:none}
-.back{display:inline-flex;align-items:center;min-height:48px;margin-top:34px;padding:0 24px;border:0;border-radius:24px;background:var(--deep);color:#fff;font:600 17px/1 "Instrument Sans",Arial,sans-serif;cursor:pointer}
-@media(max-width:700px){.four{grid-template-columns:minmax(0,1fr);gap:12px}.pc{border-radius:24px}.pc .tag{margin-bottom:14px}.pc .sm{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.pc .big{grid-column:1/-1}}
-article h2:focus{outline:none}
-@media (min-width:600px) and (max-width:1100px){.pc .sm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.pc .big{grid-column:1/-1}}
-.bk2{display:none}
-@media(max-width:700px){.bk1{display:none}.bk2{display:inline}
-.pc:hover{transform:none}.pc[aria-expanded=true]{box-shadow:none;border-radius:24px 24px 0 0}
-.four article{margin:-12px 0 0;padding:4px 20px 28px;border-radius:0 0 24px 24px;min-width:0}
-.four article .tag{display:none}.four article h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-@media(max-width:700px){.four article{box-shadow:none}.m .four article>.in{animation:none}}
+/* The project menu: shown while a story is on screen */
+.jump{position:fixed;z-index:8;top:12px;left:50%;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:30px;background:light-dark(rgba(255,253,250,.94),rgba(42,39,37,.94));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.24);transform:translateY(-90px);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.jump.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+html:not(.m) .jump{transition:none}
+.jump button{display:flex;align-items:center;gap:8px;height:44px;padding:0 17px 0 13px;border:0;border-radius:22px;background:transparent;color:light-dark(#211f1d,#f3f1ed);font:600 15.500px/1.1 "Instrument Sans",Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.jump svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jump [data-n] svg{color:var(--key)}.jump button:hover{background:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.1))}
+.jump [aria-current]{background:var(--deep)!important;color:#fff}.jump [aria-current] svg{color:#fff}
+.jump button:focus-visible{outline:3px solid light-dark(#2342bd,#a9b9ff);outline-offset:2px}
+.jump .sm2{display:none}.allfour{margin-right:4px;position:relative}.allfour::after{content:"";position:absolute;right:-6px;top:10px;bottom:10px;width:1px;background:light-dark(rgba(0,0,0,.16),rgba(255,255,255,.2))}
+.ends{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.ends .back{margin-top:0}.ends .back:not(.next){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--key)}
+@media(max-width:1020px){.jump{left:16px;right:80px;translate:none;justify-content:space-between}.jump button{padding:0 10px;font-size:14px;gap:6px}.allfour .lg{display:none}}
+@media(max-width:700px){.jump{top:8px;left:8px;right:62px;gap:2px;padding:4px;border-radius:20px}.jump .allfour{display:none}.jump [data-n]{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;height:48px;padding:0 2px;border-radius:16px;font-size:11.500px;letter-spacing:-.01em}.jump .lg{display:none}.jump .sm2{display:inline}.jump svg{width:19px;height:19px}.ends .next{display:none}}
 </style>
 </head>
 <body>
@@ -374,6 +387,7 @@ article h2:focus{outline:none}
 <a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener"><i>See my work on</i><b>GitHub</b><span>github.com/rajamanikam2361993</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 </div></footer>
+<nav class="jump" aria-label="Projects"><button type="button" class="allfour" aria-label="Back to all four projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="lg">All four</span></button><button type="button" class="c1" data-n="1" aria-label="Separate AI sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M12 7c0 6-7.5 5-7.5 13M12 7c0 6 7.5 5 7.5 13"/></svg><span class="lg">Separate AI sources</span><span class="sm2" aria-hidden="true">AI sources</span></button><button type="button" class="c2" data-n="2" aria-label="Help page order"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><rect x="3" y="15" width="5" height="5" rx="1.500"/><rect x="9.500" y="15" width="5" height="5" rx="1.500"/><rect x="16" y="15" width="5" height="5" rx="1.500"/></svg><span class="lg">Help page order</span><span class="sm2" aria-hidden="true">Help page</span></button><button type="button" class="c3" data-n="3" aria-label="Write once"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="7" height="8" rx="1.500"/><path d="M10 12h4M14 12l3-6h4M14 12h7M14 12l3 6h4"/></svg><span class="lg">Write once</span><span class="sm2" aria-hidden="true">Write once</span></button><button type="button" class="c4" data-n="4" aria-label="AI agents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h5"/><path d="M13.500 16.500l2.800 2.800L21 13.500"/></svg><span class="lg">AI agents</span><span class="sm2" aria-hidden="true">AI agents</span></button></nav>
 <div class="dock"><button class="dk tk" data-tip="Email, LinkedIn and resume" type="button" aria-expanded="false" aria-controls="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Let's talk</button><button class="dk as" data-tip="Quick answers about my work" type="button" aria-expanded="false" aria-controls="assist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 9a3 3 0 1 1 4.300 2.700c-1 .5-1.500 1.200-1.500 2.300M12 17.500v.1"/><circle cx="12" cy="12" r="9.500"/></svg>Ask about Raj</button></div>
 <section class="pop" id="talk" role="dialog" aria-labelledby="talk-h" hidden><div class="ph"><h2 id="talk-h" tabindex="-1">Let's talk</h2><p>Pick whichever is easiest for you.</p><button class="x" type="button" aria-label="Close Let's talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ways"></div></section>
 <section class="pop" id="assist" role="dialog" aria-labelledby="assist-h" hidden><div class="ph"><h2 id="assist-h" tabindex="-1">Ask about Raj</h2><p>Automated assistant, not Raj. Prepared answers from this page and the resume.</p><button class="x" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Questions and answers"></div><form class="ask"><input type="text" maxlength="200" autocomplete="off" aria-label="Your question" placeholder="Type a question"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></section>
@@ -762,23 +776,46 @@ form.onsubmit=function(e){e.preventDefault();var s=box.value.trim();if(!s)return
 document.querySelectorAll('[data-tip]').forEach(function(b){b.addEventListener('pointerenter',function(e){if(e.pointerType!='touch')b.classList.add('tipped')});['pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,function(){b.classList.remove('tipped')})})});
 addEventListener('keydown',function(e){if(e.key=='Escape')document.querySelectorAll('.tipped').forEach(function(b){b.classList.remove('tipped')})});
 // The board. Computer: a card opens its story under the board. Phone: the story opens right under its own card.
+// A slim menu with the four projects stays at the top while a story is on screen.
 (function(){
-var arts=[].slice.call(document.querySelectorAll('article')),cards=[].slice.call(document.querySelectorAll('.pc')),board=document.querySelector('.board'),
+var root=document.documentElement,arts=[].slice.call(document.querySelectorAll('article')),cards=[].slice.call(document.querySelectorAll('.pc')),board=document.querySelector('.board'),
+bar=document.querySelector('.jump'),tabs=[].slice.call(bar.querySelectorAll('[data-n]')),
 phone=matchMedia('(max-width:700px)'),home=document.createComment('');arts[0].before(home);
 function set(i,open){arts[i].classList.toggle('shut',!open);cards[i].setAttribute('aria-expanded',open)}
 function isOpen(i){return!arts[i].classList.contains('shut')}
-function to(el,gap){scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(gap||0)),behavior:moving()?'smooth':'auto'})}
+function top(el){return el.getBoundingClientRect().top+scrollY}
+function go(y,smooth){hold=Date.now()+900;scrollTo({top:Math.max(0,y),behavior:smooth&&moving()?'smooth':'instant'})}
 function done(){dispatchEvent(new Event('resize'))}
 function place(){var last=home;arts.forEach(function(a,i){if(phone.matches)cards[i].after(a);else{last.after(a);last=a}})}
-function open(i){if(phone.matches){set(i,true);done();to(cards[i],10);return}
-arts.forEach(function(a,n){set(n,n==i)});done();var h=arts[i].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});arts[i].scrollIntoView({behavior:moving()?'smooth':'auto'})}
-function close(i){set(i,false);done()}
+// quick: switching from the menu, so the new story simply takes the old one's place
+function open(i,quick){
+if(phone.matches){if(quick)arts.forEach(function(a,n){if(n!=i)set(n,false)});set(i,true);done();go(top(cards[i])-(quick?H():10),!quick);fade(i,quick);see();return}
+arts.forEach(function(a,n){set(n,n==i)});done();var h=arts[i].querySelector('h2');h.tabIndex=-1;if(!quick)h.focus({preventScroll:true});
+go(top(arts[i])+(quick?parseFloat(getComputedStyle(arts[i]).paddingTop)-H()-34:0),!quick);fade(i,quick);see()}
+function fade(i,quick){if(quick&&moving())arts[i].querySelector('.in').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}
+function close(i){set(i,false);done();see()}
+function all(){go(top(board),true);var i=arts.findIndex(function(a,n){return isOpen(n)});cards[Math.max(0,i)].focus({preventScroll:true})}
 cards.forEach(function(c,i){c.onclick=function(){if(isOpen(i))close(i);else open(i)}});
-arts.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.className='back';b.innerHTML='<span class="bk1">Back to all four</span><span class="bk2">Close this project</span>';
-b.onclick=function(){if(phone.matches){var y=cards[i].getBoundingClientRect().top+scrollY-10;close(i);scrollTo({top:y,behavior:'auto'})}else board.scrollIntoView({behavior:moving()?'smooth':'auto'});cards[i].focus({preventScroll:true})};a.querySelector('.in').appendChild(b)});
-function go(){var i=arts.findIndex(function(a){return'#'+a.id==location.hash});if(i>=0)open(i)}
-document.addEventListener('click',function(e){var l=e.target.closest('a[href^="#work-"]');if(!l)return;e.preventDefault();history.replaceState(null,'',l.hash);go()});
-arts.forEach(function(a,i){set(i,false)});place();go();addEventListener('hashchange',go);
+arts.forEach(function(a,i){var w=document.createElement('div');w.className='ends';var b=document.createElement('button');b.type='button';b.className='back';b.innerHTML='<span class="bk1">Back to all four</span><span class="bk2">Close this project</span>';
+b.onclick=function(){if(phone.matches){var y=top(cards[i])-10;close(i);go(y);cards[i].focus({preventScroll:true})}else all()};w.appendChild(b);
+var k=(i+1)%4,n=document.createElement('button');n.type='button';n.className='back next c'+(k+1);n.textContent='Next: '+tabs[k].querySelector('.lg').textContent;n.onclick=function(){open(k,true)};w.appendChild(n);
+a.querySelector('.in').appendChild(w)});
+function hash(){var i=arts.findIndex(function(a){return'#'+a.id==location.hash});if(i>=0)open(i)}
+document.addEventListener('click',function(e){var l=e.target.closest('a[href^="#work-"]');if(!l)return;e.preventDefault();history.replaceState(null,'',l.hash);hash()});
+// the menu
+var hold=0,was=scrollY,up=false,now=-1;
+function H(){return bar.offsetHeight+(phone.matches?8:12)}
+function see(){
+var y=scrollY,d=y-was;if(Math.abs(d)>4){up=d<0;was=y}
+now=-1;arts.forEach(function(a,i){if(!isOpen(i))return;var s=phone.matches?cards[i].getBoundingClientRect().top:a.getBoundingClientRect().top,e=a.getBoundingClientRect().bottom;if(s<innerHeight*.35&&e>150)now=i});
+var always=root.dataset.menu=='stay'&&!phone.matches,on=now>=0&&(always||up||Date.now()<hold||bar.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'));
+bar.classList.toggle('on',on);root.classList.toggle('jumping',on);
+tabs.forEach(function(t,i){if(i==now)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')})}
+tabs.forEach(function(t,i){t.onclick=function(){open(i,true)}});
+bar.querySelector('.allfour').onclick=all;
+bar.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:3}[e.key];if(!k||now<0)return;e.preventDefault();var i=(now+k)%4;open(i,true);tabs[i].focus({preventScroll:true})});
+addEventListener('scroll',see,{passive:true});addEventListener('resize',see);
+arts.forEach(function(a,i){set(i,false)});place();hash();addEventListener('hashchange',hash);see();
 phone.addEventListener('change',function(){var f=arts.findIndex(function(a,i){return isOpen(i)});place();if(!phone.matches)arts.forEach(function(a,i){set(i,i==f)});done()});
 })();
 </script>
