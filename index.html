@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141821">
 <title>Rajamanikam Manoharan</title>
 <meta name="description" content="Ex-Amazon program manager for AI launches, customer self-service and internal tools. Four case studies: the situation, what I decided and what changed.">
 <meta property="og:title" content="Rajamanikam Manoharan">
@@ -287,6 +289,19 @@ html:not(.m) .jump{transition:none}
 @media(max-width:700px){.jump{top:8px;left:8px;right:62px;gap:2px;padding:4px;border-radius:20px}.jump .allfour{display:none}.jump [data-n]{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;height:48px;padding:0 2px;border-radius:16px;font-size:11.500px;letter-spacing:-.01em}.jump .lg{display:none}.jump .sm2{display:inline}.jump svg{width:19px;height:19px}.ends .next{display:none}}
 /* a project growing out of what was pressed */
 .flowsheet{position:fixed;inset:0;z-index:7;overflow:hidden;background:var(--band);color:var(--ink);contain:strict}.flowsheet .pc{pointer-events:none}.pc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-radius .35s}
+/* dark space theme in every section and on every device; only the assistant's window is white (see #assist) */
+:root,:root[data-theme]{color-scheme:dark;--a:#10131c;--b:#171b27;--ink:#f3f1ed;--soft:#b6b5bb;--shape:#272c3a;--end:#090b11;--stage:#1d2230;--bar:#434a5c;--tint:#2a2f45;--line:#565d70}
+html{background:#090b11}
+.c1,.c2,.c3,.c4{--shape:color-mix(in srgb,var(--ink) 13%,var(--band))}
+.board{background:#121725;box-shadow:0 -18px 50px -30px rgba(0,0,0,.6)}.board .wide{position:relative;z-index:1}
+.pc{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--key) 22%,transparent)}
+.dots{color:#a3a6b3}footer .dots,.bg .dots{color:#a3a6b3}
+.time:before{background:#333a4c}.m .time li.wait:before{background:#333a4c;outline-color:#333a4c}
+.time .nums li,.nums li{background:#1e2332;color:#d2d3da}
+.school{background:linear-gradient(#1a2133,#202942);color:#f4f2ec}.school .dots{color:#a3a6b3;outline-color:#ffcf5c;column-rule-color:#f3d9b4}
+.edu p{background:#2d3753;box-shadow:inset 0 0 0 1.500px rgba(255,207,92,.45)}.edu svg{stroke:#ffcf5c}
+.reach a{background:#272c3a}
+.sw{background:#2b3040}.pop{background:#1f2433}.jump{background:rgba(31,36,51,.94)}
 </style>
 </head>
 <body>
@@ -418,8 +433,8 @@ var root=document.documentElement;
 function moving(){return root.classList.contains('m')}
 
 // Black hole: specks are pushed out of its reach, circle around the edge and rise and fall with each ripple, then drift back.
-document.querySelectorAll('header,article,.bg,footer').forEach(function(sec){
-var box=sec.querySelector('.in'),c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
+document.querySelectorAll('header,.board,article,.bg,footer').forEach(function(sec){
+var box=sec.querySelector(sec.matches('.board')?'.wide':'.in'),c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
 var hero=sec.matches('header,footer'),P=[],W=0,H=0,mx=0,my=0,vx=0,vy=0,on=false,busy=false,last=false,seen=!window.IntersectionObserver,seed;
 c.className='dots';c.setAttribute('aria-hidden','true');box.appendChild(c);
 function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
@@ -431,7 +446,7 @@ var L=box.offsetLeft,T=box.offsetTop,words=[],g=document.createRange();W=sec.off
 c.style.cssText='left:'+-L+'px;top:'+-T+'px;width:'+W+'px;height:'+H+'px';
 // Specks keep clear of the words and the graphics.
 if(hero){var o=c.getBoundingClientRect();box.querySelectorAll('h1,h2,p,.links a,.tiles4,.reach,.years').forEach(function(e){g.selectNodeContents(e);[].forEach.call(g.getClientRects(),function(r){words.push([r.left-o.left-16,r.top-o.top-8,r.right-o.left+16,r.bottom-o.top+8])})})}
-else box.querySelectorAll('.tag,h2,.role,.track,.parts>div,.total,.time,.edu').forEach(function(e){words.push([L+e.offsetLeft-18,T+e.offsetTop-12,L+e.offsetLeft+e.offsetWidth+18,T+e.offsetTop+e.offsetHeight+12])});
+else box.querySelectorAll('.tag,h2,.role,.track,.parts>div,.total,.time,.edu,.pc').forEach(function(e){words.push([L+e.offsetLeft-18,T+e.offsetTop-12,L+e.offsetLeft+e.offsetWidth+18,T+e.offsetTop+e.offsetHeight+12])});
 P=[];seed=hero?7919:104729;var n=Math.min(26000,Math.round(W*H/(hero?26:55)));
 for(var i=0;i<n;i++){
 var a=rnd()*W,b=rnd()*H,z=.55+rnd()*rnd()*1.9,o2=.35+rnd()*.6,t=rnd(),keep=rnd(),u=a/W,v=b/Math.min(H,900);
