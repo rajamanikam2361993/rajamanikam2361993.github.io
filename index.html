@@ -226,6 +226,11 @@ footer .in{padding-bottom:64px}
 /* Let's talk bottom left, the assistant bottom right */
 .dock{left:16px;justify-content:space-between;pointer-events:none}.dk{pointer-events:auto}#talk{right:auto;left:16px}
 @media(max-width:700px){.dock{left:12px}#talk{right:auto;left:12px}}
+/* hover hints, only with a mouse or the keyboard; hidden while the button's panel is open */
+[data-tip]::after{content:attr(data-tip);content:attr(data-tip)/"";position:absolute;white-space:nowrap;padding:9px 13px;border-radius:12px;background:#fffdfa;color:#211f1d;font:500 14px/1.2 "Instrument Sans",Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s}
+.dk{position:relative}.dk::after{bottom:calc(100% + 10px)}.tk::after{left:0}.as::after{right:0}.sw::after{right:calc(100% + 10px);top:50%;translate:0 -50%}
+[data-tip]:focus-visible:not([aria-expanded=true])::after{opacity:1;visibility:visible}
+[data-tip].tipped:not([aria-expanded=true])::after{opacity:1;visibility:visible;transition-delay:.15s}
 /* Layout A: all four on one board. A card opens its story underneath. */
 .board{position:relative;background:light-dark(#f4f1ec,#1b1a19);border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding:clamp(40px,4.400vw,64px) max(4vw,16px) calc(clamp(56px,7vw,96px) + clamp(30px,5vw,64px))}
 .board .wide{max-width:1180px;margin-inline:auto}.board h2{max-width:none}
@@ -258,7 +263,7 @@ article h2:focus{outline:none}
 </div>
 <p class="years"><b>8</b><strong>years at Amazon</strong><span>Finished as Program Manager II (Tech)</span></p>
 </div>
-<p class="links"><a href="https://www.linkedin.com/in/rajamanikamm">linkedin.com/in/rajamanikamm</a><a href="https://github.com/rajamanikam2361993">github.com/rajamanikam2361993</a></p>
+<p class="links"><a href="https://www.linkedin.com/in/rajamanikamm" target="_blank" rel="noopener">linkedin.com/in/rajamanikamm</a><a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener">github.com/rajamanikam2361993</a></p>
 </div></header>
 <main>
 <section class="board"><div class="wide"><h2>Four projects, at a glance</h2><div class="four">
@@ -361,12 +366,12 @@ article h2:focus{outline:none}
 <div class="reach">
 <a class="go" href="https://www.linkedin.com/in/rajamanikamm" target="_blank" rel="noopener"><b>Connect on LinkedIn</b><span>linkedin.com/in/rajamanikamm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 <a class="go cv" href="Rajamanikam%20Manoharan%20-%20Resume.pdf" download="Rajamanikam Manoharan - Resume.pdf"><b>Download my resume</b><span>PDF, 2 pages</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg></a>
-<a class="red" href="mailto:rajamanikam2361993@gmail.com"><i>Email me on</i><b>Gmail</b><span>rajamanikam2361993@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v9h18v-9l-9 6z"/><path d="M6.5 12V4h11v8M9.5 7.5h5M9.5 10.5h5"/></svg></a>
-<a class="blue" href="mailto:rajamanikamm@outlook.com"><i>Email me on</i><b>Outlook</b><span>rajamanikamm@outlook.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5v7H3zM12 3v7.5M8.5 7.5L12 11l3.5-3.5"/></svg></a>
+<a class="red" href="mailto:rajamanikam2361993@gmail.com" target="_blank" rel="noopener"><i>Email me on</i><b>Gmail</b><span>rajamanikam2361993@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v9h18v-9l-9 6z"/><path d="M6.5 12V4h11v8M9.5 7.5h5M9.5 10.5h5"/></svg></a>
+<a class="blue" href="mailto:rajamanikamm@outlook.com" target="_blank" rel="noopener"><i>Email me on</i><b>Outlook</b><span>rajamanikamm@outlook.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5v7H3zM12 3v7.5M8.5 7.5L12 11l3.5-3.5"/></svg></a>
 <a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener"><i>See my work on</i><b>GitHub</b><span>github.com/rajamanikam2361993</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 </div></footer>
-<div class="dock"><button class="dk tk" type="button" aria-expanded="false" aria-controls="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Let's talk</button><button class="dk as" type="button" aria-expanded="false" aria-controls="assist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 9a3 3 0 1 1 4.300 2.700c-1 .5-1.500 1.200-1.500 2.300M12 17.500v.1"/><circle cx="12" cy="12" r="9.500"/></svg>Ask about Raj</button></div>
+<div class="dock"><button class="dk tk" data-tip="Email, LinkedIn and resume" type="button" aria-expanded="false" aria-controls="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Let's talk</button><button class="dk as" data-tip="Quick answers about my work" type="button" aria-expanded="false" aria-controls="assist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 9a3 3 0 1 1 4.300 2.700c-1 .5-1.500 1.200-1.500 2.300M12 17.500v.1"/><circle cx="12" cy="12" r="9.500"/></svg>Ask about Raj</button></div>
 <section class="pop" id="talk" role="dialog" aria-labelledby="talk-h" hidden><div class="ph"><h2 id="talk-h" tabindex="-1">Let's talk</h2><p>Pick whichever is easiest for you.</p><button class="x" type="button" aria-label="Close Let's talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ways"></div></section>
 <section class="pop" id="assist" role="dialog" aria-labelledby="assist-h" hidden><div class="ph"><h2 id="assist-h" tabindex="-1">Ask about Raj</h2><p>Automated assistant, not Raj. Prepared answers from this page and the resume.</p><button class="x" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Questions and answers"></div><form class="ask"><input type="text" maxlength="200" autocomplete="off" aria-label="Your question" placeholder="Type a question"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></section>
 <button class="sw" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="w1" d="M2 12c2.5-5 5-5 7.500 0"/><path class="w2" d="M9.500 12c2.500 5 5 5 7.500 0"/><circle cx="19.500" cy="12" r="2.500"/></svg><span></span></button>
@@ -644,7 +649,7 @@ document.addEventListener('contextmenu',function(e){if(p&&moving()&&!e.target.cl
 // Motion button: movement starts on for everyone. It starts on at every visit.
 (function(){
 var b=document.querySelector('.sw'),t=b.querySelector('span');
-function label(){t.textContent=moving()?'Pause motion':'Play motion';b.setAttribute('aria-label',t.textContent)}
+function label(){t.textContent=moving()?'Pause motion':'Play motion';b.setAttribute('aria-label',t.textContent);b.dataset.tip=moving()?'Pause the moving graphics':'Play the moving graphics'}
 b.hidden=false;label();b.onclick=function(){root.classList.toggle('m');if(!moving())root.classList.remove('bh');label()};
 })();
 // Prepared answers for the site's assistant. Every fact here is already on the public page or in the public resume.
@@ -749,6 +754,10 @@ if(!a||a.chips)chips(START.slice(0,4));
 var y=d.previousElementSibling;log.scrollTo({top:y.offsetTop-log.offsetTop-6,behavior:moving()?'smooth':'auto'})}
 form.onsubmit=function(e){e.preventDefault();var s=box.value.trim();if(!s)return;box.value='';ask(s)};
 })();
+
+// Hover hints on the three floating buttons: shown for a mouse or pen, never for a finger.
+document.querySelectorAll('[data-tip]').forEach(function(b){b.addEventListener('pointerenter',function(e){if(e.pointerType!='touch')b.classList.add('tipped')});['pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,function(){b.classList.remove('tipped')})})});
+addEventListener('keydown',function(e){if(e.key=='Escape')document.querySelectorAll('.tipped').forEach(function(b){b.classList.remove('tipped')})});
 // The board. Computer: a card opens its story under the board. Phone: the story opens right under its own card.
 (function(){
 var arts=[].slice.call(document.querySelectorAll('article')),cards=[].slice.call(document.querySelectorAll('.pc')),board=document.querySelector('.board'),
