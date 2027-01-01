@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2317131f'/%3E%3Cpath d='M23 49V16h11.500a9.5 9.5 0 0 1 0 19H23M34 35l10 14' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 41C20 33 45 24 55 26' fill='none' stroke='%2317131f' stroke-width='9'/%3E%3Cpath d='M8 42C20 33 45 23 56 25.5' fill='none' stroke='%23ffa257' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-(function(){var on=true;try{on=localStorage.getItem('motion')!='off'}catch(e){}if(on)document.documentElement.classList.add('m')})();
+document.documentElement.classList.add('m');
 </script>
 <style>
 :root{color-scheme:light dark;--a:light-dark(#f2f0ec,#161514);--b:light-dark(#e8e5df,#1e1c1b);--ink:light-dark(#211f1d,#f3f1ed);--soft:light-dark(#625d57,#b3ada5);--shape:light-dark(#fbfaf8,#383431);--key:light-dark(#2746c7,#a3b5ff);--deep:light-dark(#2746c7,#3d5ad6);--end:light-dark(#262321,#0f0e0d);--stage:light-dark(#dcd7ce,#2a2725);--bar:light-dark(#d9d4cb,#4a4642);--tint:light-dark(#e6eafb,#2a2f45);--line:light-dark(#bdb5a7,#57514b)}
@@ -190,6 +190,60 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 /* Black hole on touch screens: fades in above the finger and out when it lifts. Holding does not select text while motion is on. */
 .touch .hole{display:block;opacity:0;transition:opacity .4s}.touch .hole.down{will-change:transform;opacity:1;transition-duration:.15s}
 @media(hover:none){.m body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.m section,.m article,.m header,.m footer{-webkit-touch-callout:none}.m a{-webkit-touch-callout:default}}
+/* Bottom corner: Let's talk and the assistant. The motion button sits at the top right. */
+.sw{top:16px;bottom:auto;right:16px;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center}.sw span{display:none}
+.dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;gap:10px}
+.dk{display:flex;align-items:center;gap:9px;height:50px;padding:0 20px 0 15px;border:0;border-radius:25px;font:600 16px/1 "Instrument Sans",Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dk:hover{transform:translateY(-3px)}.dk svg,.pop .x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dk.tk{background:#ffc46b;color:#2b1a00}.dk.as{background:#2746c7;color:#fff}
+.dk:focus-visible,.pop :focus-visible{outline:3px solid light-dark(#2342bd,#a9b9ff);outline-offset:3px;border-radius:14px}.dk:focus-visible{border-radius:25px;outline-color:#fff;box-shadow:0 0 0 7px #2342bd}
+.pop{position:fixed;z-index:9;right:16px;bottom:80px;width:min(390px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 156px));display:flex;flex-direction:column;background:light-dark(#fffdfa,#2a2725);color:light-dark(#211f1d,#f3f1ed);border-radius:26px;box-shadow:0 18px 60px rgba(0,0,0,.4);overflow:hidden;line-height:1.45;font-size:16px}
+.pop[hidden]{display:none}.m .pop{animation:pop .32s cubic-bezier(.2,.9,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}}
+.pop .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:20px 16px 14px 22px;align-items:start}
+.pop h2:focus{outline:none!important}.pop h2{font-size:23px;letter-spacing:-.02em;animation:none!important;opacity:1!important;transform:none!important}.pop .ph p{grid-column:1;font-size:14.5px;color:light-dark(#625d57,#bdb7ae)}
+.pop .x{grid-column:2;grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}
+.ways{display:grid;gap:10px;padding:4px 16px 18px;overflow:auto}
+.ways a{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;align-items:center;border-radius:18px;padding:13px 16px;text-decoration:none;color:#fff;line-height:1.3}
+.ways svg{grid-row:1/3;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ways b{font-weight:600;font-size:17px}.ways span{font-size:14.5px;overflow-wrap:anywhere}
+.ways .li{background:#dfe6ff;color:#14204f}.ways .cv{background:#ffc46b;color:#2b1a00}.ways .red{background:#b3372a}.ways .blue{background:#1f5fae}
+.log{flex:1;min-height:150px;overflow:auto;overscroll-behavior:contain;padding:4px 18px 10px;display:flex;flex-direction:column;gap:10px}
+.log>*{flex:none}.say{align-self:flex-start;max-width:92%;background:light-dark(#eef1fb,#3a3835);border-radius:18px 18px 18px 6px;padding:12px 16px}.say a{display:inline-block;margin-top:8px;margin-right:16px;font-weight:600;color:light-dark(#2342bd,#b6c4ff)}
+.you{align-self:flex-end;max-width:86%;background:#2746c7;color:#fff;border-radius:18px 18px 6px 18px;padding:10px 16px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font:500 15px/1.25 "Instrument Sans",Arial,sans-serif;text-align:left;border:0;border-radius:18px;padding:10px 15px;min-height:40px;background:light-dark(#dfe5fb,#454f7d);color:light-dark(#1a2f86,#eef1ff);cursor:pointer}
+.ask{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid light-dark(#e6e1d9,#45413d)}
+.ask input{flex:1;height:46px;border:0;border-radius:23px;padding:0 18px;font:16px "Instrument Sans",Arial,sans-serif;background:light-dark(#f0ede8,#1d1b1a);color:inherit;-webkit-user-select:text;user-select:text}.ask input::placeholder{color:light-dark(#6a645d,#aaa49b)}
+.ask button{width:46px;height:46px;border:0;border-radius:50%;background:#2746c7;color:#fff;display:grid;place-items:center;cursor:pointer}.ask svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+footer .in{padding-bottom:64px}
+@media(max-width:700px){.sw{top:12px;bottom:auto;right:12px;width:44px;height:44px}.dock{right:12px;bottom:12px;gap:8px}.dk{height:48px;padding:0 16px 0 12px;font-size:15px;gap:7px}.pop{right:12px;bottom:72px;max-height:calc(100dvh - 140px)}}
+@media(max-width:345px){.dk svg{display:none}.dk{padding:0 14px}}
+/* Impact in numbers */
+.facts{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.facts li{background:var(--shape);border-radius:20px;padding:16px 22px 17px;max-width:330px;line-height:1.35;font-size:16px}.facts b{display:block;font-size:clamp(32px,4vw,44px);line-height:1.05;font-weight:600;letter-spacing:-.035em;color:var(--key);margin-bottom:5px}
+.nums{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px}
+.time .nums li,.nums li{padding:16px 18px;border-radius:18px;background:#39342f;color:#d8d2c9;font-size:15.500px;line-height:1.35}.nums li:before{display:none!important}.nums b{display:block;color:#ffc9a3;font-size:clamp(28px,3.400vw,38px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:5px}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.time .nums li{padding:14px}.facts li{padding:14px 18px;max-width:none}}
+/* Layout A: all four on one board. A card opens its story underneath. */
+.board{position:relative;background:light-dark(#f4f1ec,#1b1a19);border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding:clamp(40px,4.400vw,64px) max(4vw,16px) calc(clamp(56px,7vw,96px) + clamp(30px,5vw,64px))}
+.board .wide{max-width:1180px;margin-inline:auto}.board h2{max-width:none}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(20px,2.400vw,32px)}
+.pc{display:grid;grid-template-rows:auto auto 1fr;text-align:left;font:inherit;color:var(--ink);background:var(--band);border:0;border-radius:30px;padding:clamp(20px,2.100vw,28px);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pc:hover{transform:translateY(-5px)}.pc:focus-visible{outline:3px solid var(--key);outline-offset:4px}.pc[aria-expanded=true]{box-shadow:inset 0 0 0 4px var(--deep)}
+.pc .tag{justify-self:start;margin:0 0 16px}.pc strong{font-size:clamp(22px,2.300vw,29px);line-height:1.15;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.pc .sm{display:flex;gap:14px;align-items:center;align-self:end;margin-top:20px;font-size:16.500px;line-height:1.3;color:var(--soft)}.pc .cap2{flex:1}.pc .cap2{max-width:none}
+.pc .big{flex:none;font-size:clamp(40px,4.600vw,58px);line-height:1;font-weight:600;letter-spacing:-.045em;color:var(--key)}.pc .big.w{flex:0 0 10.5em;font-size:clamp(24px,2.300vw,29px);letter-spacing:-.025em;line-height:1.08}
+.pc .more{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff}.pc .more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.pc[aria-expanded=true] .more svg{transform:rotate(180deg)}
+article.shut{display:none}
+.back{display:inline-flex;align-items:center;min-height:48px;margin-top:34px;padding:0 24px;border:0;border-radius:24px;background:var(--deep);color:#fff;font:600 17px/1 "Instrument Sans",Arial,sans-serif;cursor:pointer}
+@media(max-width:700px){.four{grid-template-columns:minmax(0,1fr);gap:12px}.pc{border-radius:24px}.pc .tag{margin-bottom:14px}.pc .sm{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.pc .big{grid-column:1/-1}}
+article h2:focus{outline:none}
+@media (min-width:600px) and (max-width:1100px){.pc .sm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.pc .big{grid-column:1/-1}}
+.bk2{display:none}
+@media(max-width:700px){.bk1{display:none}.bk2{display:inline}
+.pc:hover{transform:none}.pc[aria-expanded=true]{box-shadow:none;border-radius:24px 24px 0 0}
+.four article{margin:-12px 0 0;padding:4px 20px 28px;border-radius:0 0 24px 24px;min-width:0}
+.four article .tag{display:none}.four article h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:700px){.four article{box-shadow:none}.m .four article>.in{animation:none}}
 </style>
 </head>
 <body>
@@ -202,14 +256,20 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 <p class="years"><b>8</b><strong>years at Amazon</strong><span>Finished as Program Manager II (Tech)</span></p>
 </div>
 <p class="links"><a href="https://www.linkedin.com/in/rajamanikamm">linkedin.com/in/rajamanikamm</a><a href="https://github.com/rajamanikam2361993">github.com/rajamanikam2361993</a></p>
-<nav class="tiles4" aria-label="Case studies"><a class="c1" href="#work-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M12 7c0 6-7.5 5-7.5 13M12 7c0 6 7.5 5 7.5 13"/></svg><b>Separate AI sources</b><span>Answers stopped mixing</span></a><a class="c2" href="#work-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><rect x="3" y="15" width="5" height="5" rx="1.500"/><rect x="9.500" y="15" width="5" height="5" rx="1.500"/><rect x="16" y="15" width="5" height="5" rx="1.500"/></svg><b>Help page order</b><span>Customer contacts decide</span></a><a class="c3" href="#work-3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="7" height="8" rx="1.500"/><path d="M10 12h4M14 12l3-6h4M14 12h7M14 12l3 6h4"/></svg><b>Write once</b><span>Publish to every country</span></a><a class="c4" href="#work-4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h5"/><path d="M13.500 16.500l2.800 2.800L21 13.500"/></svg><b>AI agents</b><span>I keep the decisions</span></a></nav>
 </div></header>
 <main>
+<section class="board"><div class="wide"><h2>Four projects, at a glance</h2><div class="four">
+<button type="button" class="pc c1" aria-expanded="false" aria-controls="work-1"><span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M12 7c0 6-7.5 5-7.5 13M12 7c0 6 7.5 5 7.5 13"/></svg>Separate AI sources</span><strong>Giving each organization its own AI source, so answers stopped mixing</strong><span class="sm"><span class="big">6+</span><span class="cap2">larger orgs took it up later</span><span class="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></span></button>
+<button type="button" class="pc c2" aria-expanded="false" aria-controls="work-2"><span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><rect x="3" y="15" width="5" height="5" rx="1.500"/><rect x="9.500" y="15" width="5" height="5" rx="1.500"/><rect x="16" y="15" width="5" height="5" rx="1.500"/></svg>Help page order</span><strong>Letting customer contacts decide what comes first on a help page</strong><span class="sm"><span class="big w">A drop in customer contacts</span><span class="cap2">tracked through the year</span><span class="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></span></button>
+<button type="button" class="pc c3" aria-expanded="false" aria-controls="work-3"><span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="7" height="8" rx="1.500"/><path d="M10 12h4M14 12l3-6h4M14 12h7M14 12l3 6h4"/></svg>Write once</span><strong>Writing help content once, not once for every country</strong><span class="sm"><span class="big">~100,000</span><span class="cap2">help topics in the move to write once</span><span class="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></span></button>
+<button type="button" class="pc c4" aria-expanded="false" aria-controls="work-4"><span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h5"/><path d="M13.500 16.500l2.800 2.800L21 13.500"/></svg>AI agents</span><strong>Using AI agents for the reading, and keeping the decisions with me</strong><span class="sm"><span class="big">80+</span><span class="cap2">career sites and job feeds checked</span><span class="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></span></button>
+</div></div></section>
 
 <article id="work-1" class="c1"><div class="in">
 <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M12 7c0 6-7.5 5-7.5 13M12 7c0 6 7.5 5 7.5 13"/></svg>Separate AI sources</p>
 <h2>Giving each organization its own AI source, so answers stopped mixing</h2>
 <p class="role">Product manager, one of my responsibilities at Amazon</p>
+<ul class="facts" aria-label="In numbers"><li><b>10,000+</b>pieces of content for the first org</li><li><b>6+</b>larger orgs took it up later, each with more than 100,000 items per category</li></ul>
 <div class="track"><figure class="stage" aria-label="Before, three organizations shared one RAG and their content got mixed. After, each organization had its own, set up through the knowledge graph.">
 <div class="scene rag">
 <div class="side"><p class="cap"><b>Before</b>Everyone's content in one place</p><div class="row"><div class="b ">Org A</div><div class="b ">Org B</div><div class="b ">Org C</div></div><div class="lane" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path vector-effect=non-scaling-stroke d='M48 0C48 55 150 45 150 100'/><path vector-effect=non-scaling-stroke d='M150 0V100'/><path vector-effect=non-scaling-stroke d='M252 0C252 55 150 45 150 100'/></svg><i class="tok st cC" style="left:20%;top:32%">C</i><i class="tok st cA" style="left:50%;top:40%">A</i><i class="tok st cB" style="left:80%;top:32%">B</i></div><div class="b f one">One shared RAG</div></div>
@@ -245,6 +305,7 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="7" height="8" rx="1.500"/><path d="M10 12h4M14 12l3-6h4M14 12h7M14 12l3 6h4"/></svg>Write once</p>
 <h2>Writing help content once, not once for every country</h2>
 <p class="role">Amazon. I led the effort across the teams that owned the content.</p>
+<ul class="facts" aria-label="In numbers"><li><b>About 100,000</b>help topics in the move, a multi-year, phased program</li><li><b>21</b>marketplaces</li></ul>
 <div class="track"><figure class="stage" aria-label="Illustration: one page is written once and published in one click. Each country's copy keeps the same words and shows its own price.">
 <div class="scene once" aria-hidden="true">
 <div class="src"><p class="lab">Written once</p><div class="card"><i class="ln" style="margin-top:0"></i><i class="ln new"></i><i class="ln s"></i><span class="pr">Price</span></div><span class="btn">Publish</span></div>
@@ -262,6 +323,7 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h5"/><path d="M13.500 16.500l2.800 2.800L21 13.500"/></svg>AI agents</p>
 <h2>Using AI agents for the reading, and keeping the decisions with me</h2>
 <p class="role">My own project, since October 2026. I set the requirements and AI coding agents wrote the code.</p>
+<ul class="facts" aria-label="In numbers"><li><b>80+</b>career sites and job feeds checked</li></ul>
 <div class="track"><figure class="stage" aria-label="Illustration: agents read a list of roles, skip some and note why, and draft one. I make the decision and press Submit myself.">
 <div class="scene roles" aria-hidden="true">
 <div><p class="lab">Agents read and screen</p><div class="win"><div><div class="card r"><i class="ln" style="width:130px"></i><b>Skipped, reason noted</b></div><div class="card r"><i class="ln" style="width:100px"></i><b>Skipped, reason noted</b></div><div class="card r ok"><i class="ln" style="width:140px"></i><b>Draft ready</b></div><div class="card r"><i class="ln" style="width:110px"></i><b>Skipped, reason noted</b></div><div class="card r"><i class="ln" style="width:126px"></i><b>Skipped, reason noted</b></div><div class="card r ok"><i class="ln" style="width:96px"></i><b>Draft ready</b></div></div></div></div>
@@ -279,8 +341,8 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 <h2>Work experience</h2>
 <p class="total"><b>11+</b><strong>years of work experience</strong><span>8 of them at Amazon</span></p>
 <ol class="time">
-<li><h3>2025 to 2026 <span class="len">1 year 8 months</span></h3><p>Ran operations and AI automation for early-stage D2C brand and airport retail businesses.</p></li>
-<li><h3>2017 to 2025 <span class="len">8 years</span></h3><p>Amazon, Hyderabad. Finished as Program Manager II (Tech).</p></li>
+<li><h3>2025 to 2026 <span class="len">1 year 8 months</span></h3><p>Ran operations and AI automation for early-stage D2C brand and airport retail businesses.</p><ul class="nums" aria-label="In numbers"><li><b>₹6 Cr</b>($0.6M) revenue in my first year</li><li><b>200%</b>above target</li><li><b>10</b>people on the team I directed</li></ul></li>
+<li><h3>2017 to 2025 <span class="len">8 years</span></h3><p>Amazon, Hyderabad. Finished as Program Manager II (Tech).</p><ul class="nums" aria-label="In numbers"><li><b>98%</b>on-time delivery across multi-quarter programs</li><li><b>20+</b>programs managed at the same time</li><li><b>50%</b>better issue resolution time, across 6 Scrum teams</li><li><b>4.8/5</b>satisfaction from the internal teams I served, on a set of 5+ projects</li><li><b>$8M</b>quarterly budget for those projects, on time and within budget</li><li><b>8</b>program managers on my team, and 40+ junior ones mentored</li></ul></li>
 <li><h3>2015 to 2017 <span class="len">2 years</span></h3><p>Techr, Chennai. Scoped and delivered web applications for small businesses.</p></li>
 </ol>
 </div></section>
@@ -301,6 +363,9 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 <a href="https://github.com/rajamanikam2361993" target="_blank" rel="noopener"><i>See my work on</i><b>GitHub</b><span>github.com/rajamanikam2361993</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 </div></footer>
+<div class="dock"><button class="dk tk" type="button" aria-expanded="false" aria-controls="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Let's talk</button><button class="dk as" type="button" aria-expanded="false" aria-controls="assist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.200 9a3 3 0 1 1 4.300 2.700c-1 .5-1.500 1.200-1.500 2.300M12 17.500v.1"/><circle cx="12" cy="12" r="9.500"/></svg>Ask about Raj</button></div>
+<section class="pop" id="talk" role="dialog" aria-labelledby="talk-h" hidden><div class="ph"><h2 id="talk-h" tabindex="-1">Let's talk</h2><p>Pick whichever is easiest for you.</p><button class="x" type="button" aria-label="Close Let's talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ways"></div></section>
+<section class="pop" id="assist" role="dialog" aria-labelledby="assist-h" hidden><div class="ph"><h2 id="assist-h" tabindex="-1">Ask about Raj</h2><p>Automated assistant, not Raj. Prepared answers from this page and the resume.</p><button class="x" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Questions and answers"></div><form class="ask"><input type="text" maxlength="200" autocomplete="off" aria-label="Your question" placeholder="Type a question"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></section>
 <button class="sw" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="w1" d="M2 12c2.5-5 5-5 7.500 0"/><path class="w2" d="M9.500 12c2.500 5 5 5 7.500 0"/><circle cx="19.500" cy="12" r="2.500"/></svg><span></span></button>
 <div class="hole" aria-hidden="true"><canvas></canvas></div>
 <script>
@@ -371,7 +436,7 @@ add:function(e){extra.push(e);return e},
 run:function(e,ms,frames,opt){opt=opt||{};var a=e.animate(frames.map(function(f){var o={};for(var k in f[1])o[k]=f[1][k];o.offset=f[0];o.easing=f[2]||opt.ease||SM;return o}),{duration:ms,iterations:Infinity,delay:-(opt.at||0)*ms,fill:'both',direction:opt.dir||'normal'});a.pause();anims.push(a);return a}};
 function stop(){anims.forEach(function(a){a.cancel()});anims=[];extra.forEach(function(e){e.remove()});extra=[]}
 function play(){anims.forEach(function(a){if(seen)a.play();else a.pause()})}
-function build(){stop();if(moving()){make(A);play()}}
+function build(){stop();if(moving()&&scene.offsetWidth){make(A);play()}}
 new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;play()},{threshold:.05}).observe(st);
 new ResizeObserver(function(){if(scene.offsetWidth!=wide){wide=scene.offsetWidth;build()}}).observe(scene);
 var was=moving();new MutationObserver(function(){if(moving()!=was){was=moving();build()}}).observe(root,{attributes:true,attributeFilter:['class']});
@@ -502,7 +567,7 @@ function rgba(q,a){// q: 1 at the outer edge, 0 next to the hole, where the ligh
 var m=Math.min(1,q*1.5+.05);return'rgba('+[0,1,2].map(function(i){return Math.round([255,244,220][i]*(1-m)+col[i]*m)}).join()+','+a.toFixed(3)+')'}
 function under(){
 var e=document.elementFromPoint(X,Y),s='back',t;if(!e||!e.closest)return;
-if(e.closest('a,button'))s='link';
+if(e.closest('a,button,summary'))s='link';else if(e.closest('input'))s='text';
 else if(e.closest('.stage,.years,.total'))s='card';
 else{t=e.closest('p,h1,h2,h3');
 if(t){var g=document.createRange();g.selectNodeContents(t);if([].some.call(g.getClientRects(),function(r){return r.width&&X>r.left-7&&X<r.right+7&&Y>r.top-3&&Y<r.bottom+3}))s='text'}
@@ -559,7 +624,7 @@ requestAnimationFrame(frame)}
 function show(){if(!p||on)return;on=true;root.classList.remove('bh');root.classList.add('touch');h.classList.add('down')}
 function hide(){clearTimeout(hold);clearTimeout(open);p=null;free=on=false;h.classList.remove('down');document.dispatchEvent(new CustomEvent('hole'))}
 document.addEventListener('touchstart',function(e){
-if(e.touches.length>1||!moving()){hide();return}
+if(e.touches.length>1||!moving()||e.target.closest('.pop,.dock')){hide();return}
 var t=e.touches[0];x=sx=t.clientX;y=sy=t.clientY;free=false;big=1.5;report(t);clearTimeout(hold);clearTimeout(open);
 if(!e.target.closest('a,button'))hold=setTimeout(function(){free=true;show()},380);
 open=setTimeout(show,70);if(!run){run=true;then=performance.now();requestAnimationFrame(frame)}},{passive:true});
@@ -573,11 +638,133 @@ document.addEventListener('touchcancel',hide,{passive:true});
 document.addEventListener('contextmenu',function(e){if(p&&moving()&&!e.target.closest('a'))e.preventDefault()});
 })();
 
-// Motion button: movement starts on for everyone. A visitor's own pause is remembered.
+// Motion button: movement starts on for everyone. It starts on at every visit.
 (function(){
 var b=document.querySelector('.sw'),t=b.querySelector('span');
 function label(){t.textContent=moving()?'Pause motion':'Play motion';b.setAttribute('aria-label',t.textContent)}
-b.hidden=false;label();b.onclick=function(){root.classList.toggle('m');if(!moving())root.classList.remove('bh');try{localStorage.setItem('motion',moving()?'on':'off')}catch(e){}label()};
+b.hidden=false;label();b.onclick=function(){root.classList.toggle('m');if(!moving())root.classList.remove('bh');label()};
+})();
+// Prepared answers for the site's assistant. Every fact here is already on the public page or in the public resume.
+// q: words that point to this answer (a * at the end matches any ending; words joined by + must all be there). w: weight of a stronger hint.
+var QA=[
+{id:'who',ask:'Who is Raj?',q:['who+raj','who+you','about+raj','yourself','introduc*','summary','overview','profile','background','elevator'],
+a:"Rajamanikam Manoharan (Raj M) is a program manager based in Hyderabad with 11+ years of work experience, 8 of them at Amazon, finishing as Program Manager II (Tech). The focus is AI launches, customer self-service and internal tools.",go:[['#background','See work experience']]},
+{id:'amazon',ask:'What did Raj do at Amazon?',q:['amazon*','aws'],
+a:"Raj spent 8 years at Amazon and finished as Program Manager II (Tech). Three projects are on this page: separate AI sources for each organization, a help page ordered by what customers contact support about, and help content written once for every country.",go:[['#work-1','Start with the first project']]},
+{id:'rag',ask:'Tell me about the AI work at Amazon',q:['rag','retrieval*','knowledge+graph*','llm*','genai','generative*','ai+launch*','ai+amazon','ai+work','ai+source*','ai+experience','hallucinat*','ontolog*','ai+product*','machine+learning','artificial*'],
+a:"Raj was the product manager for a RAG solution and the knowledge graph behind it. One shared source was mixing up answers, so Raj decided to give each organization its own. The first org had over 10,000 pieces of content. 6+ larger orgs took it up later, each with more than 100,000 items per category. Engineering built the RAG.",go:[['#work-1','Read this project']]},
+{id:'help',ask:'What was the help page project?',q:['help+page*','self+service','selfservice','self-service','customer+contact*','a/b*','ab+test*','experiment*','deflect*','customer+service','customer+support','troubleshoot*'],
+a:"Raj proposed making devices and services a key part of Amazon's help page, with a chance to fix the problem before contacting customer service. The order followed what customers were contacting support about, and A/B tests ran for about two weeks. It went live with the product Raj had proposed at the front.",go:[['#work-2','Read this project']]},
+{id:'content',ask:'What was the write once project?',q:['content+management','cms','xml','locali*','translat*','marketplace*','countr*','single+source*','write+once','help+content','migrat*','publish*','language+content'],
+a:"Each of 21 marketplaces had its own copy of the help content. Raj proposed writing each piece once and reusing it everywhere, with rules for what differs by country. Raj also program-managed the move of about 100,000 help topics to this setup, a multi-year, phased program.",go:[['#work-3','Read this project']]},
+{id:'agents',ask:'What is the AI agents project?',q:['agent*','own+project*','personal+project*','side+project*','job+search+project','automat*','coding+agent*','build*+ai','hands+on+ai','claude','chatgpt'],
+a:"It's Raj's own project, since October 2026. AI agents read, screen and draft for a job search across more than 80 career sites and job feeds. Raj set the requirements, makes every decision and submits every application. AI coding agents wrote the code.",go:[['#work-4','Read this project']]},
+{id:'recent',ask:'What has Raj done since Amazon?',q:['since+amazon','after+amazon','recent*','latest','last+role','last+job','current*','2025','2026','d2c','retail','shopify','brand*','startup*','operations+manager','now'],
+a:"From April 2025 to November 2026, Raj ran operations and AI automation for an early-stage D2C brand and airport retail businesses. That included launching the brand's Shopify storefront with a team of 10 and making \u20B96 Cr ($0.6M) in revenue in Raj's first year, 200% above target.",go:[['#background','See work experience']]},
+{id:'impact',ask:'What results has Raj delivered?',q:['impact*','result*','achievement*','accomplish*','metric*','number*','kpi*','outcome*','success*','deliver*','on+time','best+work'],
+a:"At Amazon: 98% on-time delivery across multi-quarter programs, 20+ programs run at the same time, 50% better issue resolution time across 6 Scrum teams, and 4.8/5 satisfaction from the internal teams Raj served, on a set of 5+ projects.",go:[['#background','See work experience']]},
+{id:'team',ask:'Has Raj managed a team?',q:['team*','people+manage*','manage*+people','direct+report*','report*+to','lead','mentor*','hire*','hiring+experience','coach*'],
+a:"Yes. At Amazon, Raj managed a team of 8 program managers (5-6 direct reports depending on the program, the rest dotted-line), including hiring, performance reviews and coaching, and mentored 40+ junior program managers."},
+{id:'product',ask:'Is Raj a product manager too?',q:['product+manage*','product+owner*','product+role*','product+experience','pm+product'],
+a:"Yes, product management was one of Raj's responsibilities at Amazon. Raj was the product manager for the RAG solution and the knowledge graph, and program manager and product owner for several self-service features.",go:[['#work-1','See an example']]},
+{id:'technical',ask:'How technical is Raj?',q:['technical*','tpm','code','coding','coder','program*+language*','developer*','engineer*','sql','python','software'],
+a:"Raj works on the program and product side. Engineers built the systems at Amazon, and AI coding agents write the code in Raj's own project, with Raj setting requirements and acceptance checks. Raj has a Bachelor of Engineering in Computer Science Engineering and lists SQL among the tools used."},
+{id:'skills',ask:'What tools and skills does Raj have?',q:['skill*','tool*','jira','asana','tableau','quicksight','excel','confluence','smartsheet','power+automate','rpa','software+use*'],
+a:"Tools: Asana, Jira, Confluence, MS Project, Smartsheet, Excel, QuickSight, Tableau, SQL, Power Automate and Gen AI tools (ChatGPT, Claude, Gemini). Skills: program governance, risk and budget control, stakeholder and change management. The resume has the full list.",go:[['resume','Download the resume']]},
+{id:'agile',ask:'Does Raj use Agile and Scrum?',q:['agile','scrum*','sprint*','kanban','waterfall','methodolog*','lean','sdlc'],
+a:"Yes. At Amazon, Raj ran weekly Scrum meetings across 6 teams, which improved issue resolution time by 50%. The resume also lists Kanban, SDLC and Lean process improvement."},
+{id:'budget',ask:'What budgets has Raj handled?',q:['budget*','financ*','cost*','p&l','million*'],
+a:"At Amazon, Raj managed a set of 5+ projects at a time with a total budget of $8M a quarter, on time and within budget, and tracked budgets against forecast, variance, cost savings and ROI."},
+{id:'stake',ask:'How does Raj work with stakeholders?',q:['stakeholder*','executive*','director*','leadership+report*','communicat*','influenc*','conflict*','cross+functional*','vendor*'],
+a:"Raj ran steering committee and Go/No-Go meetings and wrote monthly and quarterly business reviews for senior leadership. On the AI project, Raj got stakeholders aligned before anything was deployed. Raj also managed vendors and contract workers for content and localization."},
+{id:'years',ask:'How many years of experience?',q:['year*','how+long','how+much+experience','total+experience','seniorit*','experience*'],
+a:"11+ years of work experience: 1 year 8 months in operations and AI automation (2025 to 2026), 8 years at Amazon (2017 to 2025) and 2 years at Techr in Chennai (2015 to 2017).",go:[['#background','See work experience']]},
+{id:'techr',ask:'What did Raj do before Amazon?',q:['techr','before+amazon','first+job','chennai','2015','early+career'],
+a:"Raj was a Program Specialist at Techr in Chennai for 2 years, scoping and delivering web applications for small businesses, and leading a three-person team that included two software engineers.",go:[['#background','See work experience']]},
+{id:'education',ask:'What did Raj study?',q:['educat*','degree*','stud*','mba','universit*','college','qualificat*','engineering+degree','bachelor*','master*'],
+a:"A Master of Business Administration (MBA) in Project Management, and a Bachelor of Engineering (BE) in Computer Science Engineering (CSE).",go:[['#education','See education']]},
+{id:'pmp',ask:'Does Raj have certifications?',q:['pmp','certif*','csm','safe','prince2'],
+a:"The resume doesn't list any certifications. It does list an MBA in Project Management. To be sure, ask Raj directly.",contact:1},
+{id:'roles',ask:'What roles is Raj open to?',q:['role*','open+to','looking+for','position*','opportunit*','interested+in','job+type','want*'],
+a:"Raj is open to program, technical program and product roles, especially in AI adoption and internal tools.",contact:1},
+{id:'where',ask:'Where is Raj based?',q:['where','locat*','based','city','hyderabad','india','live*'],
+a:"Raj is based in Hyderabad, India. For remote work, relocation or travel, please ask Raj directly.",contact:1},
+{id:'language',ask:'What languages does Raj speak?',q:['speak*','languages','tamil','hindi','english'],
+a:"English (fluent), Tamil (native) and Hindi (basic)."},
+{id:'resume',ask:'Can I get the resume?',q:['resume*','cv','pdf','download*'],
+a:"Yes, it's a two-page PDF.",go:[['resume','Download the resume']]},
+{id:'contact',ask:'How do I reach Raj?',q:['contact*','reach*','email*','mail','phone*','call','number+call','phone+number','linkedin','connect*','talk*','message*','interview*','schedul*','meet*','hire+raj','get+in+touch'],
+a:"Email or LinkedIn both work. The phone number is on the resume.",contact:1},
+{id:'site',ask:'Who made this website?',q:['website*','site','this+page','portfolio','black+hole','cursor'],
+a:"This is Raj's portfolio: four pieces of work, three from Amazon and one of Raj's own. I'm the automated assistant on it, with a fixed set of prepared answers.",go:[['#work-1','See the projects']]},
+{id:'bot',ask:'Are you a real person?',q:['are+you+real','are+you+person','bot','bots','robot','human','real+person','is+this+raj','chatbot','are+you+ai'],
+a:"No, I'm an automated assistant, not Raj. I only give answers prepared from this page and the resume. To talk to Raj, use the buttons below.",contact:1},
+{id:'hi',q:['hi','hello','hey','good+morning','good+afternoon','good+evening','namaste'],
+a:"Hello! Ask me about Raj's projects, experience or skills, or pick a question below.",chips:1},
+{id:'thanks',q:['thank*','thanks','great','bye','ok','okay','cool'],
+a:"You're welcome. If you'd like to talk to Raj, these are the quickest ways.",contact:1},
+// Private or unprepared on purpose: always passed to Raj.
+{id:'private',q:['salar*','ctc','pay','paid','compensation','expected+ctc','lpa','package','rate','notice','join*','start+date','available','availab*','leave','left','leaving','quit','fired','laid','layoff*','resign*','gap','married','marital','family','wife','husband','kids','children','age','old','born','birth*','religio*','caste','health*','medical','disab*','visa','sponsor*','citizen*','passport','home+address','reference*','relocat*','remote*','hybrid','wfh','travel','political','gender','pregnan*','weakness*','polic*'],strong:1,
+a:"I don't have a prepared answer for that, so it's best to ask Raj directly.",contact:1}
+];
+var NOPE="I don't have a prepared answer for that, and I don't want to guess. Raj can answer it directly, or you can try one of these questions.";
+var START=['amazon','rag','impact','recent','roles','resume'];
+// Words that say nothing about the topic. Common other spellings are folded together first.
+var SAME=[[/\br\.?a\.?g\.?\b/g,'rag'],[/\bcurriculum vitae\b/g,'cv'],[/résumé/g,'resume'],[/\bgen ai\b/g,'genai'],[/\bself[- ]service\b/g,'self service'],[/\bpm(s?)\b/g,'program manager'],[/\bexp\b/g,'experience'],[/\byrs?\b/g,'years'],[/\bmr\b|\bms\b/g,''],[/\brajamanikam\b|\bmanoharan\b/g,'raj'],[/\bhis\b|\bher\b|\btheir\b|\bhe\b|\bshe\b|\bthey\b|\bhim\b/g,'raj'],[/\borganisation/g,'organization'],[/\blead(ing|ership)?\b/g,'lead']];
+function words(s){s=' '+s.toLowerCase().replace(/[’']/g,'')+' ';SAME.forEach(function(r){s=s.replace(r[0],r[1])});return s.replace(/[^a-z0-9/&$+.-]+/g,' ').replace(/[.]+(?= )/g,'').trim().split(/[ -]+/).filter(Boolean)}
+function hit(list,p){return list.some(function(w){return p.slice(-1)=='*'?w.indexOf(p.slice(0,-1))==0:w==p})}
+// The answer whose hints match best. Two-word hints count more than single ones; private topics win over everything.
+function match(s){
+var w=words(s),best=null,top=0;if(!w.length)return null;
+QA.forEach(function(a){var n=0;a.q.forEach(function(h){var ps=h.split('+');if(ps.every(function(p){return hit(w,p)}))n+=ps.length>1?ps.length*1.6:WEAK[h]||1.5});
+if(a.strong&&n)n+=20;if(n>top){top=n;best=a}});
+return top>=.9?best:null}
+var WEAK={'lead':1.5,'human':4,'bot':3,'where':1,'experience*':.9,'year*':1.2,'amazon*':1,'team*':1.2,'role*':1.2,'now':.9,'ok':.95,'great':.95,'want*':.9,'tool*':1.2,'software':1,'number*':1.1,'result*':1.6,'deliver*':1.1,'build*':1,'brand*':1.3,'current*':1.2,'countr*':1.2,'site':1.1,'india':1,'call':1.3,'hi':.95,'hello':.95,'hey':.95,'success*':1.2,'background':1.1};
+// Let's talk and the assistant. Nothing a visitor types leaves the page or is stored.
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},talk=$('#talk'),bot=$('#assist'),log=$('.log'),form=$('.ask'),box=$('input',form),bt=$('.tk'),ba=$('.as');
+// The contact ways are copied from the Let's talk section, so there is one place to change them.
+var kinds=[['.go:not(.cv)','li'],['.cv','cv'],['.red','red'],['.blue','blue']];
+function way(k,small){var a=$('.reach '+k[0]),n=document.createElement('a');n.href=a.getAttribute('href');['target','rel','download'].forEach(function(x){if(a.hasAttribute(x))n.setAttribute(x,a.getAttribute(x))});
+if(small){n.textContent={li:'LinkedIn',cv:'Resume',red:'Gmail',blue:'Outlook'}[k[1]];return n}
+n.className=k[1];n.appendChild($('svg',a).cloneNode(true));var b=document.createElement('b'),s=document.createElement('span');b.textContent=$('i',a)?'Email on '+$('b',a).textContent:$('b',a).textContent;s.textContent=$('span',a).textContent;n.appendChild(b);n.appendChild(s);return n}
+kinds.forEach(function(k){$('.ways').appendChild(way(k))});
+function open(p,b){[[talk,bt],[bot,ba]].forEach(function(x){var on=x[0]==p&&x[0].hidden;x[0].hidden=!on;x[1].setAttribute('aria-expanded',on)});
+if(!p||p.hidden){if(b)b.focus();return}
+if(p==bot){if(!log.children.length)hello();if(matchMedia('(hover:hover)').matches){box.focus();return}}$('h2',p).focus({preventScroll:true})}
+bt.onclick=function(){open(talk,bt)};ba.onclick=function(){open(bot,ba)};
+$('.x',talk).onclick=function(){open(talk,bt)};$('.x',bot).onclick=function(){open(bot,ba)};
+addEventListener('keydown',function(e){if(e.key!='Escape')return;if(!talk.hidden)open(talk,bt);else if(!bot.hidden)open(bot,ba)});
+document.addEventListener('click',function(e){if(!talk.hidden&&!e.target.closest('.pop,.dock')){talk.hidden=true;bt.setAttribute('aria-expanded','false')}});
+function add(c,t){var d=document.createElement('div');d.className=c;if(t){var p=document.createElement('p');p.textContent=t;d.appendChild(p)}log.appendChild(d);return d}
+function chips(ids){var c=add('chips');ids.forEach(function(id){var q=QA.filter(function(a){return a.id==id})[0],b=document.createElement('button');b.type='button';b.textContent=q.ask;b.onclick=function(){ask(q.ask,q);box.focus({preventScroll:true})};c.appendChild(b)})}
+function hello(){add('say',"Hi! I'm an automated assistant on Raj's site. Pick a question or type your own.");chips(START)}
+function ask(s,a){add('you',s);a=a||match(s);var d=add('say',a?a.a:NOPE);
+if(a&&a.go)a.go.forEach(function(g){var n;if(g[0]=='resume'){n=way(kinds[1],1);n.textContent=g[1]}else{n=document.createElement('a');n.href=g[0];n.textContent=g[1];n.onclick=function(){if(innerWidth<=700)open(bot)}}d.appendChild(n)});
+if(!a||a.contact){kinds.forEach(function(k){if(k[1]!='cv')d.appendChild(way(k,1))})}
+if(!a||a.chips)chips(START.slice(0,4));
+var y=d.previousElementSibling;log.scrollTo({top:y.offsetTop-log.offsetTop-6,behavior:moving()?'smooth':'auto'})}
+form.onsubmit=function(e){e.preventDefault();var s=box.value.trim();if(!s)return;box.value='';ask(s)};
+})();
+// The board. Computer: a card opens its story under the board. Phone: the story opens right under its own card.
+(function(){
+var arts=[].slice.call(document.querySelectorAll('article')),cards=[].slice.call(document.querySelectorAll('.pc')),board=document.querySelector('.board'),
+phone=matchMedia('(max-width:700px)'),home=document.createComment('');arts[0].before(home);
+function set(i,open){arts[i].classList.toggle('shut',!open);cards[i].setAttribute('aria-expanded',open)}
+function isOpen(i){return!arts[i].classList.contains('shut')}
+function to(el,gap){scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(gap||0)),behavior:moving()?'smooth':'auto'})}
+function done(){dispatchEvent(new Event('resize'))}
+function place(){var last=home;arts.forEach(function(a,i){if(phone.matches)cards[i].after(a);else{last.after(a);last=a}})}
+function open(i){if(phone.matches){set(i,true);done();to(cards[i],10);return}
+arts.forEach(function(a,n){set(n,n==i)});done();var h=arts[i].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});arts[i].scrollIntoView({behavior:moving()?'smooth':'auto'})}
+function close(i){set(i,false);done()}
+cards.forEach(function(c,i){c.onclick=function(){if(isOpen(i))close(i);else open(i)}});
+arts.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.className='back';b.innerHTML='<span class="bk1">Back to all four</span><span class="bk2">Close this project</span>';
+b.onclick=function(){if(phone.matches){var y=cards[i].getBoundingClientRect().top+scrollY-10;close(i);scrollTo({top:y,behavior:'auto'})}else board.scrollIntoView({behavior:moving()?'smooth':'auto'});cards[i].focus({preventScroll:true})};a.querySelector('.in').appendChild(b)});
+function go(){var i=arts.findIndex(function(a){return'#'+a.id==location.hash});if(i>=0)open(i)}
+document.addEventListener('click',function(e){var l=e.target.closest('a[href^="#work-"]');if(!l)return;e.preventDefault();history.replaceState(null,'',l.hash);go()});
+arts.forEach(function(a,i){set(i,false)});place();go();addEventListener('hashchange',go);
+phone.addEventListener('change',function(){var f=arts.findIndex(function(a,i){return isOpen(i)});place();if(!phone.matches)arts.forEach(function(a,i){set(i,i==f)});done()});
 })();
 </script>
 </body>
