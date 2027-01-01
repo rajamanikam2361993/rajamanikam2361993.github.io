@@ -190,7 +190,7 @@ footer{position:relative;z-index:2;border-radius:clamp(30px,5vw,64px) clamp(30px
 /* Black hole on touch screens: fades in above the finger and out when it lifts. Holding does not select text while motion is on. */
 .touch .hole{display:block;opacity:0;transition:opacity .4s}.touch .hole.down{will-change:transform;opacity:1;transition-duration:.15s}
 @media(hover:none){.m body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.m section,.m article,.m header,.m footer{-webkit-touch-callout:none}.m a{-webkit-touch-callout:default}}
-/* Bottom corner: Let's talk and the assistant. The motion button sits at the top right. */
+/* Let's talk and the assistant at the bottom; the motion button sits at the top right. */
 .sw{top:16px;bottom:auto;right:16px;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center}.sw span{display:none}
 .dock{position:fixed;z-index:9;right:16px;bottom:16px;display:flex;gap:10px}
 .dk{display:flex;align-items:center;gap:9px;height:50px;padding:0 20px 0 15px;border:0;border-radius:25px;font:600 16px/1 "Instrument Sans",Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.28);cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -223,6 +223,9 @@ footer .in{padding-bottom:64px}
 .nums{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px}
 .time .nums li,.nums li{padding:16px 18px;border-radius:18px;background:#39342f;color:#d8d2c9;font-size:15.500px;line-height:1.35}.nums li:before{display:none!important}.nums b{display:block;color:#ffc9a3;font-size:clamp(28px,3.400vw,38px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:5px}
 @media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.time .nums li{padding:14px}.facts li{padding:14px 18px;max-width:none}}
+/* Let's talk bottom left, the assistant bottom right */
+.dock{left:16px;justify-content:space-between;pointer-events:none}.dk{pointer-events:auto}#talk{right:auto;left:16px}
+@media(max-width:700px){.dock{left:12px}#talk{right:auto;left:12px}}
 /* Layout A: all four on one board. A card opens its story underneath. */
 .board{position:relative;background:light-dark(#f4f1ec,#1b1a19);border-radius:clamp(30px,5vw,64px) clamp(30px,5vw,64px) 0 0;margin-top:calc(-1*clamp(30px,5vw,64px));padding:clamp(40px,4.400vw,64px) max(4vw,16px) calc(clamp(56px,7vw,96px) + clamp(30px,5vw,64px))}
 .board .wide{max-width:1180px;margin-inline:auto}.board h2{max-width:none}
