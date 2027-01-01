@@ -255,6 +255,9 @@ footer .in{padding-bottom:64px}
 /* first screen: total years, smaller than the years at Amazon below it */
 .exp{display:grid;gap:12px;min-width:0}.exp p{margin:0}.overall{display:flex;align-items:center;gap:12px;padding:11px 20px;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(255,162,46,.55);color:#f6f2ec;line-height:1.2}
 .overall b{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#ffa22e}.overall span{font-size:17px;font-weight:500}
+
+/* opened by itself: smaller, so the first screen stays readable behind it */
+.pop.peek{max-height:min(340px,52dvh)}.peek .log{min-height:0;gap:8px}.peek .say{padding:9px 14px}.peek .ph p{font-size:14px;line-height:1.35}.peek .ph{padding:14px 12px 8px 20px}.peek .ask{padding:8px 12px 12px}
 /* The project menu: shown while a story is on screen */
 .jump{position:fixed;z-index:8;top:12px;left:50%;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:30px;background:light-dark(rgba(255,253,250,.94),rgba(42,39,37,.94));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.24);transform:translateY(-90px);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
 .jump.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -747,22 +750,31 @@ return top>=.9?best:null}
 var WEAK={'lead':1.5,'human':4,'bot':3,'where':1,'experience*':.9,'year*':1.2,'amazon*':1,'team*':1.2,'role*':1.2,'now':.9,'ok':.95,'great':.95,'want*':.9,'tool*':1.2,'software':1,'number*':1.1,'result*':1.6,'deliver*':1.1,'build*':1,'brand*':1.3,'current*':1.2,'countr*':1.2,'site':1.1,'india':1,'call':1.3,'hi':.95,'hello':.95,'hey':.95,'success*':1.2,'background':1.1};
 // Let's talk and the assistant. Nothing a visitor types leaves the page or is stored.
 (function(){
-var $=function(s,r){return(r||document).querySelector(s)},talk=$('#talk'),bot=$('#assist'),log=$('.log'),form=$('.ask'),box=$('input',form),bt=$('.tk'),ba=$('.as');
+var $=function(s,r){return(r||document).querySelector(s)},talk=$('#talk'),bot=$('#assist'),log=$('.log'),form=$('.ask'),box=$('input',form),bt=$('.tk'),ba=$('.as'),seen=false,from=0;
 // The contact ways are copied from the Let's talk section, so there is one place to change them.
 var kinds=[['.go:not(.cv)','li'],['.cv','cv'],['.red','red'],['.blue','blue']];
 function way(k,small){var a=$('.reach '+k[0]),n=document.createElement('a');n.href=a.getAttribute('href');['target','rel','download'].forEach(function(x){if(a.hasAttribute(x))n.setAttribute(x,a.getAttribute(x))});
 if(small){n.textContent={li:'LinkedIn',cv:'Resume',red:'Gmail',blue:'Outlook'}[k[1]];return n}
 n.className=k[1];n.appendChild($('svg',a).cloneNode(true));var b=document.createElement('b'),s=document.createElement('span');b.textContent=$('i',a)?'Email on '+$('b',a).textContent:$('b',a).textContent;s.textContent=$('span',a).textContent;n.appendChild(b);n.appendChild(s);return n}
 kinds.forEach(function(k){$('.ways').appendChild(way(k))});
-function open(p,b){[[talk,bt],[bot,ba]].forEach(function(x){var on=x[0]==p&&x[0].hidden;x[0].hidden=!on;x[1].setAttribute('aria-expanded',on)});
+function open(p,b){seen=true;bot.classList.remove('peek');[[talk,bt],[bot,ba]].forEach(function(x){var on=x[0]==p&&x[0].hidden;x[0].hidden=!on;x[1].setAttribute('aria-expanded',on)});
 if(!p||p.hidden){if(b)b.focus();return}
 if(p==bot){if(!log.children.length)hello();if(matchMedia('(hover:hover)').matches){box.focus();return}}$('h2',p).focus({preventScroll:true})}
-bt.onclick=function(){open(talk,bt)};ba.onclick=function(){open(bot,ba)};
+bt.onclick=function(){open(talk,bt)};ba.onclick=function(){if(bot.classList.contains('peek')){bot.classList.remove('peek');$('h2',bot).focus({preventScroll:true})}else open(bot,ba)};
 $('.x',talk).onclick=function(){open(talk,bt)};$('.x',bot).onclick=function(){open(bot,ba)};
 addEventListener('keydown',function(e){if(e.key!='Escape')return;if(!talk.hidden)open(talk,bt);else if(!bot.hidden)open(bot,ba)});
 document.addEventListener('click',function(e){if(!talk.hidden&&!e.target.closest('.pop,.dock')){talk.hidden=true;bt.setAttribute('aria-expanded','false')}});
+// The assistant opens by itself once, about 2.5 seconds after the page starts loading, unless a button was used first.
+// It opens smaller and takes no focus, so no phone keyboard. Using it makes it full size; a click elsewhere puts it away.
+setTimeout(function(){if(seen)return;seen=true;hello();from=scrollY;bot.classList.add('peek');bot.hidden=false;ba.setAttribute('aria-expanded','true')},Math.max(1000,2500-performance.now()));
+bot.addEventListener('click',function(){bot.classList.remove('peek')},true);box.addEventListener('focus',function(){bot.classList.remove('peek')});
+function away(){if(bot.classList.contains('peek')){bot.hidden=true;bot.classList.remove('peek');ba.setAttribute('aria-expanded','false')}}
+document.addEventListener('click',function(e){if(!e.target.closest('.pop,.dock'))away()});
+// On a phone it would cover the project cards, so reading on puts it away too.
+addEventListener('scroll',function(){if(innerWidth<=700&&Math.abs(scrollY-from)>innerHeight*.4)away()},{passive:true});
+
 function add(c,t){var d=document.createElement('div');d.className=c;if(t){var p=document.createElement('p');p.textContent=t;d.appendChild(p)}log.appendChild(d);return d}
-function chips(ids){var c=add('chips');ids.forEach(function(id){var q=QA.filter(function(a){return a.id==id})[0],b=document.createElement('button');b.type='button';b.textContent=q.ask;b.onclick=function(){ask(q.ask,q);box.focus({preventScroll:true})};c.appendChild(b)})}
+function chips(ids){var c=add('chips');ids.forEach(function(id){var q=QA.filter(function(a){return a.id==id})[0],b=document.createElement('button');b.type='button';b.textContent=q.ask;b.onclick=function(){ask(q.ask,q);if(matchMedia('(hover:hover)').matches)box.focus({preventScroll:true})};c.appendChild(b)})}
 function hello(){add('say',"Hi! I'm an automated assistant on Raj's site. Pick a question or type your own.");chips(START)}
 function ask(s,a){add('you',s);a=a||match(s);var d=add('say',a?a.a:NOPE);
 if(a&&a.go)a.go.forEach(function(g){var n;if(g[0]=='resume'){n=way(kinds[1],1);n.textContent=g[1]}else{n=document.createElement('a');n.href=g[0];n.textContent=g[1];n.onclick=function(){if(innerWidth<=700)open(bot)}}d.appendChild(n)});
