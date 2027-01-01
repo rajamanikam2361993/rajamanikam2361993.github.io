@@ -2,7 +2,7 @@
 <html data-menu="stay" lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kERzVAanFYqS+MCfE8NyinjtBcSbp40wZmhMjBpPOaE=' 'sha256-G6tjJW6133B/VrxP36GB9bu8NcwUzi4jjM5yR5fXUkQ='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kERzVAanFYqS+MCfE8NyinjtBcSbp40wZmhMjBpPOaE=' 'sha256-r9EHaf6Av16YTFyQ+GMZudV/iHTPtrTnsbjZZ0OgWZI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141821">
@@ -277,6 +277,7 @@ footer .in{padding-bottom:64px}
 
 /* the assistant's window is white in every state, also when the visitor's device is in dark mode */
 #assist{color-scheme:light;background:#fff;color:#211f1d}#assist .ask{border-color:#e4e7ef}#assist .ask input{background:#f0f2f7}
+
 /* The project menu: shown while a story is on screen */
 .jump{position:fixed;z-index:8;top:12px;left:50%;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:30px;background:light-dark(rgba(255,253,250,.94),rgba(42,39,37,.94));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.24);transform:translateY(-90px);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
 .jump.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -803,7 +804,7 @@ QA.forEach(function(a){var n=0;a.q.forEach(function(h){var ps=h.split('+');if(ps
 if(a.strong&&n)n+=20;if(n>top){top=n;best=a}});
 return top>=.9?best:null}
 var WEAK={'lead':1.5,'human':4,'bot':3,'where':1,'experience*':.9,'year*':1.2,'amazon*':1,'team*':1.2,'role*':1.2,'now':.9,'ok':.95,'great':.95,'want*':.9,'tool*':1.2,'software':1,'number*':1.1,'result*':1.6,'deliver*':1.1,'build*':1,'brand*':1.3,'current*':1.2,'countr*':1.2,'site':1.1,'india':1,'call':1.3,'hi':.95,'hello':.95,'hey':.95,'success*':1.2,'background':1.1};
-// Let's talk and the assistant. Nothing a visitor types leaves the page or is stored.
+// Let's talk and the assistant. Every answer is prepared and comes from this page.
 (function(){
 var $=function(s,r){return(r||document).querySelector(s)},talk=$('#talk'),bot=$('#assist'),log=$('.log'),form=$('.ask'),box=$('input',form),bt=$('.tk'),ba=$('.as'),seen=false,from=0;
 // The contact ways are copied from the Let's talk section, so there is one place to change them.
@@ -836,7 +837,9 @@ function ask(s,a){var own=!a;add('you',s);a=a||match(s);var d=add('say',a?a.a:NO
 if(a&&a.go)a.go.forEach(function(g){var n;if(g[0]=='resume'){n=way(kinds[1],1);n.textContent=g[1]}else{n=document.createElement('a');n.href=g[0];n.textContent=g[1];n.onclick=function(){if(innerWidth<=700)open(bot)}}d.appendChild(n)});
 if(!a||a.contact){kinds.forEach(function(k){if(k[1]!='cv')d.appendChild(way(k,1))})}
 if(!a||a.chips)chips(START.slice(0,4));
+
 var y=d.previousElementSibling;log.scrollTo({top:y.offsetTop-log.offsetTop-6,behavior:moving()?'smooth':'auto'})}
+
 form.onsubmit=function(e){e.preventDefault();var s=box.value.trim();if(!s)return;box.value='';ask(s)};
 })();
 
@@ -853,7 +856,7 @@ if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(s).then(fu
 document.querySelectorAll('[data-tip]').forEach(function(b){b.addEventListener('pointerenter',function(e){if(e.pointerType!='touch')b.classList.add('tipped')});['pointerleave','pointercancel'].forEach(function(t){b.addEventListener(t,function(){b.classList.remove('tipped')})})});
 addEventListener('keydown',function(e){if(e.key=='Escape')document.querySelectorAll('.tipped').forEach(function(b){b.classList.remove('tipped')})});
 // The board. Computer: a card opens its story under the board. Phone: the story opens right under its own card.
-// A slim menu with the four projects stays at the top while a story is on screen.
+// A slim menu with the four projects stays at the top through the whole projects section.
 (function(){
 var root=document.documentElement,arts=[].slice.call(document.querySelectorAll('article')),cards=[].slice.call(document.querySelectorAll('.pc')),board=document.querySelector('.board'),
 bar=document.querySelector('.jump'),tabs=[].slice.call(bar.querySelectorAll('[data-n]')),
@@ -861,7 +864,7 @@ phone=matchMedia('(max-width:700px)'),home=document.createComment('');arts[0].be
 function set(i,open){arts[i].classList.toggle('shut',!open);cards[i].setAttribute('aria-expanded',open)}
 function isOpen(i){return!arts[i].classList.contains('shut')}
 function top(el){return el.getBoundingClientRect().top+scrollY}
-function go(y,smooth){hold=Date.now()+900;scrollTo({top:Math.max(0,y),behavior:smooth&&moving()?'smooth':'instant'})}
+function go(y,smooth){scrollTo({top:Math.max(0,y),behavior:smooth&&moving()?'smooth':'instant'})}
 function done(){dispatchEvent(new Event('resize'))}
 function place(){var last=home;arts.forEach(function(a,i){if(phone.matches)cards[i].after(a);else{last.after(a);last=a}})}
 // Where the page lands for a story. quick: switching from the menu, so the heading lands just under it.
@@ -896,7 +899,6 @@ if(s){var sr=R(s),k=parseFloat(getComputedStyle(s).fontSize)/parseFloat(getCompu
 else t.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:T-170,delay:170+n*30,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'})})}
 if(card){var c=twin(from,r,l);c.style.height=r.height+'px';c.style.boxShadow='none';c.style.transform='none';c.style.transition='none';c.style.background='none';c.querySelector('.tag').style.visibility='hidden';if(same)c.querySelector('strong').style.visibility='hidden';c.animate([{opacity:1},{opacity:0}],{duration:190,easing:'ease-out',fill:'both'});l.prepend(c)}
 var p=l.animate([{clipPath:inset(r,rad)},{clipPath:'inset(0px round '+full+' '+full+' 0px 0px)'}],{duration:T,easing:EASE,fill:'both'});
-hold=Date.now()+T+900;
 p.onfinish=function(){if(!ok())return;there=true;put(i,quick);
 requestAnimationFrame(function(){requestAnimationFrame(function(){if(!ok())return;rest(i);var o=l.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out',fill:'both'});o.onfinish=function(){if(ok())settle()}})})}}
 // The rest of the story follows its title in.
@@ -907,11 +909,11 @@ function tween(ms,step,end){var t0=0;requestAnimationFrame(function f(now){if(!e
 function unfold(i){
 var a=arts[i],c=cards[i],y=scrollY,follow=true,free=function(){follow=false};set(i,true);done();
 var to=goal(i),tall=Math.min(a.offsetHeight,innerHeight);
-var ok=start(function(){a.style.height=a.style.overflow='';removeEventListener('touchstart',free);removeEventListener('wheel',free);if(follow){go(to);hold=Date.now()+200}see()});
+var ok=start(function(){a.style.height=a.style.overflow='';removeEventListener('touchstart',free);removeEventListener('wheel',free);if(follow)go(to);see()});
 a.style.overflow='hidden';a.style.height='0px';addEventListener('touchstart',free,{passive:true});addEventListener('wheel',free,{passive:true});
 a.querySelector('.in').animate([{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.3,.5,.2,1)',fill:'backwards'});
 var end=function(){settle()};end.ok=ok;
-tween(560,function(p){a.style.height=tall*p+'px';if(follow){hold=Date.now()+900;scrollTo({top:y+(to-y)*p,behavior:'instant'})}},end)}
+tween(560,function(p){a.style.height=tall*p+'px';if(follow)scrollTo({top:y+(to-y)*p,behavior:'instant'})},end)}
 // Folds away under its card, for a press on the card itself.
 function fold(i){settle();var a=arts[i],t=a.getBoundingClientRect().top;if(!moving()||t>innerHeight||t<0){close(i);return}
 var tall=Math.min(a.offsetHeight,innerHeight-t);var ok=start(function(){a.style.height=a.style.overflow='';close(i)});a.style.overflow='hidden';
@@ -925,26 +927,27 @@ requestAnimationFrame(function(){if(!ok())return;var c=cards[i],r=R(c),k=twin(c,
 k.animate([{opacity:0},{opacity:1}],{duration:260,delay:200,fill:'both'});
 l.animate([{clipPath:'inset(0px round 0px)'},{clipPath:inset(r,getComputedStyle(c).borderTopLeftRadius)}],{duration:500,easing:EASE,fill:'both'}).onfinish=function(){if(ok())settle()}})}}
 function close(i){set(i,false);done();see()}
-function all(){var i=arts.findIndex(function(a,n){return isOpen(n)});shrink(i,function(){go(top(board));cards[Math.max(0,i)].focus({preventScroll:true});see()})}
+function all(){var i=arts.findIndex(function(a,n){return isOpen(n)});shrink(i,function(){go(top(title)-H()-18);cards[Math.max(0,i)].focus({preventScroll:true});see()})}
 cards.forEach(function(c,i){c.onclick=function(){if(isOpen(i))fold(i);else open(i,false,c)}});
 arts.forEach(function(a,i){var w=document.createElement('div');w.className='ends';var b=document.createElement('button');b.type='button';b.className='back';b.innerHTML='<span class="bk1">Back to all four</span><span class="bk2">Close this project</span>';
-b.onclick=function(){if(phone.matches)shrink(i,function(){close(i);go(top(cards[i])-16);cards[i].focus({preventScroll:true})});else all()};w.appendChild(b);
+b.onclick=function(){if(phone.matches)shrink(i,function(){close(i);go(top(cards[i])-H()-8);cards[i].focus({preventScroll:true})});else all()};w.appendChild(b);
 var k=(i+1)%4,n=document.createElement('button');n.type='button';n.className='back next c'+(k+1);n.innerHTML='Next: <b class="no">'+(k+1)+'</b>'+tabs[k].querySelector('.lg').innerHTML;n.onclick=function(){open(k,true,n)};w.appendChild(n);
 a.querySelector('.in').appendChild(w)});
 function hash(from){var i=arts.findIndex(function(a){return'#'+a.id==location.hash});if(i>=0)open(i,false,from instanceof Element&&from)}
 document.addEventListener('click',function(e){var l=e.target.closest('a[href^="#work-"]');if(!l)return;e.preventDefault();history.replaceState(null,'',l.hash);hash(l)});
 // the menu
-var hold=0,was=scrollY,up=false,now=-1;
+var now=-1,title=board.querySelector('h2');
 function H(){return bar.offsetHeight+(phone.matches?8:12)}
 function see(){
-var y=scrollY,d=y-was;if(Math.abs(d)>4){up=d<0;was=y}
-now=-1;arts.forEach(function(a,i){if(!isOpen(i))return;var s=phone.matches?cards[i].getBoundingClientRect().top:a.getBoundingClientRect().top,e=a.getBoundingClientRect().bottom;if(s<innerHeight*.35&&e>150)now=i});
-var always=root.dataset.menu=='stay'&&!phone.matches,on=now>=0&&(always||up||Date.now()<hold||bar.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'));
+now=-1;var end=board.getBoundingClientRect().bottom;
+arts.forEach(function(a,i){if(!isOpen(i))return;var s=phone.matches?cards[i].getBoundingClientRect().top:a.getBoundingClientRect().top,e=a.getBoundingClientRect().bottom;end=Math.max(end,e);if(s<innerHeight*.35&&e>150)now=i});
+// on while the section fills the screen: from its heading nearing the top until the next section reaches the menu
+var on=title.getBoundingClientRect().top<Math.max(H()+40,innerHeight*.35)&&end>H()+12;
 bar.classList.toggle('on',on);root.classList.toggle('jumping',on);
 tabs.forEach(function(t,i){if(i==now)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')})}
 tabs.forEach(function(t,i){t.onclick=function(){if(i!=now||busy)open(i,true,t)}});
 bar.querySelector('.allfour').onclick=all;
-bar.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:3}[e.key];if(!k||now<0)return;e.preventDefault();var i=(now+k)%4;open(i,true,tabs[i]);tabs[i].focus({preventScroll:true})});
+bar.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:3}[e.key];var at=now<0?tabs.indexOf(document.activeElement):now;if(!k||at<0)return;e.preventDefault();var i=(at+k)%4;open(i,true,tabs[i]);tabs[i].focus({preventScroll:true})});
 addEventListener('scroll',see,{passive:true});addEventListener('resize',see);
 arts.forEach(function(a,i){set(i,false)});place();hash();addEventListener('hashchange',hash);see();
 phone.addEventListener('change',function(){settle();var f=arts.findIndex(function(a,i){return isOpen(i)});place();if(!phone.matches)arts.forEach(function(a,i){set(i,i==f)});done()});
