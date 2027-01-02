@@ -2,7 +2,7 @@
 <html data-menu="stay" lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kERzVAanFYqS+MCfE8NyinjtBcSbp40wZmhMjBpPOaE=' 'sha256-lksNUEPwem3zx8ZKHJJUPq/GuPNlRXb/nfKXrlCVwl4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rajamanikamm.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kERzVAanFYqS+MCfE8NyinjtBcSbp40wZmhMjBpPOaE=' 'sha256-tdmKgHf47x0JG0dEeUSuGDkdSidW3AejFoOKIqjMmjI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rajamanikamm.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141821">
@@ -298,7 +298,9 @@ footer .in{padding-bottom:64px}
 /* small welcome pop-up, only for the link that ends in #dont-count-me */
 .quiet{position:fixed;inset:0;z-index:20;margin:auto;width:min(430px,calc(100vw - 32px));height:fit-content;max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:26px;background:#232940;color:#f6f2ec;box-shadow:0 0 0 1.5px rgba(255,196,107,.45),0 24px 70px rgba(0,0,0,.6);overflow:auto}
 .quiet::backdrop{background:rgba(8,10,18,.5)}.qi{position:relative;padding:26px 26px 24px}
-.m .quiet[open]{animation:pop .32s cubic-bezier(.2,.9,.2,1)}
+.m .quiet[open]{animation:fade-in .25s}@keyframes fade-in{from{opacity:0}}
+/* the drawn pointer stays above every window and message on the page */
+.hole{z-index:30}
 .quiet h2{margin:0;padding-right:44px;font-size:25px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:#ffc46b;text-wrap:balance;animation:none!important;opacity:1!important;transform:none!important}
 .quiet p{margin:12px 0 0;font-size:17px;line-height:1.45}.quiet p b{font-weight:600;color:#ffc46b;white-space:nowrap}
 .quiet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.quiet .x:hover{background:rgba(255,255,255,.12)}.quiet .x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -739,7 +741,7 @@ requestAnimationFrame(frame)}
 function show(){if(!p||on)return;on=true;root.classList.remove('bh');root.classList.add('touch');h.classList.add('down')}
 function hide(){clearTimeout(hold);clearTimeout(open);p=null;free=on=false;h.classList.remove('down');document.dispatchEvent(new CustomEvent('hole'))}
 document.addEventListener('touchstart',function(e){
-if(e.touches.length>1||!moving()||e.target.closest('.pop,.dock')){hide();return}
+if(e.touches.length>1||!moving()||e.target.closest('.pop,.dock,.quiet')){hide();return}
 var t=e.touches[0];x=sx=t.clientX;y=sy=t.clientY;free=false;big=1.5;report(t);clearTimeout(hold);clearTimeout(open);
 if(!e.target.closest('a,button'))hold=setTimeout(function(){free=true;show()},380);
 open=setTimeout(show,70);if(!run){run=true;then=performance.now();requestAnimationFrame(frame)}},{passive:true});
@@ -791,9 +793,12 @@ try{no?localStorage.setItem('skipgc','t'):localStorage.removeItem('skipgc');kept
 var t=document.querySelector('.toast'),w=document.querySelector('#quiet');
 if(!no){if(w.open)w.close();t.textContent='This browser is counted again.';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},6000);return}
 if(!kept)w.querySelector('.keep').textContent="This browser can't remember that, so use this same link each time you test.";
-if(!w.open){if(w.showModal)w.showModal();else w.setAttribute('open','')}w.scrollTop=0}
+// The browser draws an open pop-up above everything else, so the drawn pointer moves into it until it closes.
+if(!w.open){w.appendChild(document.querySelector('.hole'));if(w.showModal)w.showModal();else w.setAttribute('open','')}w.scrollTop=0}
 // Its two buttons, Escape and a press outside it all close it.
-document.querySelector('#quiet').addEventListener('click',function(e){if(e.target!=this&&!e.target.closest('button'))return;if(this.close)this.close();else this.removeAttribute('open')});
+document.querySelector('#quiet').addEventListener('click',function(e){if(e.target!=this&&!e.target.closest('button'))return;if(this.close)this.close();else{this.removeAttribute('open');back()}});
+function back(){document.body.appendChild(document.querySelector('.hole'))}
+document.querySelector('#quiet').addEventListener('close',back);
 addEventListener('hashchange',choose);choose();
 document.addEventListener('visibilitychange',visit);visit();
 function press(e){if(e.type=='auxclick'&&e.button!=1)return;
