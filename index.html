@@ -2,7 +2,7 @@
 <html data-menu="stay" lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kERzVAanFYqS+MCfE8NyinjtBcSbp40wZmhMjBpPOaE=' 'sha256-f/mmMZ9Jm88RnUzbRgtvjpDvq0eQsPGL9XxUzBMIiBM='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rajamanikamm.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kERzVAanFYqS+MCfE8NyinjtBcSbp40wZmhMjBpPOaE=' 'sha256-O78Tb0NpgMwiCzSTTtIqzn8S/7LGSZEZSoPWxrWiJyE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rajamanikamm.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141821">
@@ -278,6 +278,11 @@ footer .in{padding-bottom:64px}
 /* the assistant's window is white in every state, also when the visitor's device is in dark mode */
 #assist{color-scheme:light;background:#fff;color:#211f1d}#assist .ask{border-color:#e4e7ef}#assist .ask input{background:#f0f2f7}
 /*count*/.note{margin:0;padding:10px 20px 2px;border-top:1px solid #e4e7ef;font-size:13.500px;line-height:1.4;color:#565b6b}.note+.ask{border-top:0;padding-top:8px}.peek .note{padding:8px 18px 0;font-size:13px;line-height:1.35}.pop.peek:has(.note){max-height:min(400px,58dvh)}@media(max-height:500px){.pop.peek:has(.note){max-height:calc(100dvh - 152px)}#assist.peek .ph{padding:10px 12px 4px 20px}#assist.peek .ph p{display:none}.peek .note{padding-top:6px;font-size:12.500px}.peek .ask{padding:6px 12px 10px}}/*count*/
+
+/* Open to work: sits in the space that was already above the headline */
+.otw{display:flex;align-items:center;gap:6px 18px;width:fit-content;max-width:100%;margin:22px 0 0;padding:10px 20px;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(122,226,168,.5);color:#f6f2ec;font-size:16px;line-height:1.35}.otw b{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;white-space:nowrap}.otw i{width:10px;height:10px;border-radius:50%;background:#7ae2a8;flex:none}.m .otw i{animation:otw 2.4s ease-out infinite}@keyframes otw{0%{box-shadow:0 0 0 0 rgba(122,226,168,.6)}70%,100%{box-shadow:0 0 0 9px rgba(122,226,168,0)}}.otw+.top{margin-top:clamp(26px,3vw,36px)}
+@media(max-width:1100px){.otw{display:grid;padding:12px 18px}}
+@media(max-width:700px){.otw{margin-top:12px;padding:0;box-shadow:none;gap:3px;font-size:15px}.otw b{font-size:16.500px}.otw+.top{margin-top:20px}}
 /* The project menu: shown while a story is on screen */
 .jump{position:fixed;z-index:8;top:12px;left:50%;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:30px;background:light-dark(rgba(255,253,250,.94),rgba(42,39,37,.94));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(0,0,0,.24);transform:translateY(-90px);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
 .jump.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
@@ -331,6 +336,7 @@ html{background:#090b11}
 <body>
 <header><div class="in">
 <p class="name">Rajamanikam Manoharan (Raj M), Hyderabad</p>
+<p class="otw"><b><i aria-hidden="true"></i>Open to work, immediate joiner</b><span>Hybrid or on-site in Hyderabad, India, or remote (worldwide). Flexible working hours.</span></p>
 <div class="top"><div>
 <h1><span class="ex">Ex-Amazon</span> program manager for AI launches, customer <span style="white-space:nowrap">self-service</span> and internal tools</h1>
 <p class="intro">Here are four pieces of work, three from my time at Amazon and one of my own: what was going on, what I decided and what changed.</p>
@@ -825,8 +831,10 @@ a:"Hello! Ask me about Raj's projects, experience or skills, or pick a question 
 {id:'thanks',q:['thank*','thanks','great','bye','ok','okay','cool'],
 a:"You're welcome. If you'd like to talk to Raj, these are the quickest ways.",contact:1},
 // Private or unprepared on purpose: always passed to Raj.
-{id:'private',q:['salar*','ctc','pay','paid','compensation','expected+ctc','lpa','package','rate','notice','join*','start+date','available','availab*','leave','left','leaving','quit','fired','laid','layoff*','resign*','gap','married','marital','family','wife','husband','kids','children','age','old','born','birth*','religio*','caste','health*','medical','disab*','visa','sponsor*','citizen*','passport','home+address','reference*','relocat*','remote*','hybrid','wfh','travel','political','gender','pregnan*','weakness*','polic*'],strong:1,
-a:"I don't have a prepared answer for that, so it's best to ask Raj directly.",contact:1}
+{id:'private',q:['rate','notice','join*','start+date','available','availab*','leave','left','leaving','quit','fired','laid','layoff*','resign*','gap','married','marital','family','wife','husband','kids','children','age','old','born','birth*','religio*','caste','health*','medical','disab*','visa','sponsor*','citizen*','passport','home+address','reference*','relocat*','remote*','hybrid','wfh','travel','political','gender','pregnan*','weakness*','polic*'],strong:1,
+a:"I don't have a prepared answer for that, so it's best to ask Raj directly. You can reach Raj by phone or email.",call:1},
+// Pay is never discussed here: found by PAY below, before anything else is matched.
+{id:'pay',q:[],a:"I can't help with questions about pay. Please ask Raj directly, by phone or email.",call:1}
 ];
 var NOPE="I don't have a prepared answer for that, and I don't want to guess. Raj can answer it directly, or you can try one of these questions.";
 var START=['amazon','rag','impact','recent','roles','resume'];
@@ -835,8 +843,18 @@ var SAME=[[/\br\.?a\.?g\.?\b/g,'rag'],[/\bcurriculum vitae\b/g,'cv'],[/résumé/
 function words(s){s=' '+s.toLowerCase().replace(/[’']/g,'')+' ';SAME.forEach(function(r){s=s.replace(r[0],r[1])});return s.replace(/[^a-z0-9/&$+.-]+/g,' ').replace(/[.]+(?= )/g,'').trim().split(/[ -]+/).filter(Boolean)}
 function hit(list,p){return list.some(function(w){return p.slice(-1)=='*'?w.indexOf(p.slice(0,-1))==0:w==p})}
 // The answer whose hints match best. Two-word hints count more than single ones; private topics win over everything.
+// Any way of asking about current, past or expected pay. Money words that also belong to Raj's work (budget, cost, revenue) count only next to a hiring word.
+var PAY=[/\b(s[ae]l+[ae]?r\w*|sal|remun\w*|renum\w*|c ?t ?c|ectc|cctc|lpa|lakhs?|lacs?|comp|comps|comp[ea]n[sc]\w*|wages?|stipend|income|payscale|paycheck|payslips?|payroll|package|pkg|hike|increment|appraisal|bonus\w*|rsus?|esops?|perks|rupees|inr|money|earnings?|expectations?)\b/,
+/\b(pay|pays|paying)\b|\bwhat (was|is|were|are|did|does) (raj|you) mak(e|ing)\b$/,/\bpaid\b(?! (ads?|media|marketing|search|campaigns?|social))/,/\bearn(s|ed)?\b(?!.*\b(mba|degree|certif\w*|trust)\b)/,
+/\bstocks?( options?)?\b(?!.*\b(inventory|store|shopify|retail)\b)/,/\b(in hand|take home|takehome|per (annum|year|month|hour)|(hourly|daily|day|monthly|annual|expected) (rate|rates|amount|cost)|rate card|(?<!(response|resolution|contact|success|conversion|defect|error|click|open|delivery|adoption|deflection|completion) )rates?|net worth|(fixed|variable) (and|component|part|variable|fixed))\b/,
+/\bhow much\b.*\b(make|makes|making|made|charge|charges|want|wants|wanted|cost|costs|expect|expects|expecting|draw|draws|drawing|drew|ask|asks|asking|worth|looking for|looking)\b(?!.*\b(revenue|sales|profit|progress|difference)\b)/,
+/\b(cost|budget|afford|expensive|cheap|price)\b.*\b(hire|hiring|raj|this role|the role|this position|candidate|expect\w*)\b.*/,
+/\b(number|figure|range|amount|band)s?\b.*\b(looking|expect\w*|want\w*|mind|asking)\b/,/\b(expected|expecting|current|last|previous|other|competing|existing)\b.*\b(offers?|range|figure|amount|band)\b/,/\boffers? in hand\b/,/[$₹€£] ?\d+(?! ?(m|million|cr|crore)\b|\d)|\b\d+ ?(k|l)\b/];
+var WORK=/\b(manage\w*|handle\w*|run|ran|track\w*|sav\w*|own\w*|control\w*|experience|revenue|projects?|programs?|largest|biggest|big|sales|profit)\b/;
+function pay(s){s=s.replace(/\./g,'');return PAY.some(function(r,i){return r.test(s)&&!((i>5&&i<8||i==11)&&WORK.test(s))})}
 function match(s){
 var w=words(s),best=null,top=0;if(!w.length)return null;
+if(pay(w.join(' ')))return QA.filter(function(a){return a.id=='pay'})[0];
 QA.forEach(function(a){var n=0;a.q.forEach(function(h){var ps=h.split('+');if(ps.every(function(p){return hit(w,p)}))n+=ps.length>1?ps.length*1.6:WEAK[h]||1.5});
 if(a.strong&&n)n+=20;if(n>top){top=n;best=a}});
 return top>=.9?best:null}
@@ -872,6 +890,7 @@ function chips(ids){var c=add('chips');ids.forEach(function(id){var q=QA.filter(
 function hello(){add('say',"Hi! I'm an automated assistant on Raj's site. Pick a question or type your own.");chips(START)}
 function ask(s,a){var own=!a;add('you',s);a=a||match(s);/*count*/if(window.track){track('chat');track(own?a?'chat-topic/'+(a.ask||a.id):'chat-no-answer':'chat-pick/'+a.ask)}/*count*//*count*/var mine=own&&reach(s),saved=own&&window.saveMessage?window.saveMessage(s,a?a.ask||a.id:''):null;if(mine&&saved&&(!a||a.id=='contact')){pass(saved);return}/*count*/var d=add('say',a?a.a:NOPE);
 if(a&&a.go)a.go.forEach(function(g){var n;if(g[0]=='resume'){n=way(kinds[1],1);n.textContent=g[1]}else{n=document.createElement('a');n.href=g[0];n.textContent=g[1];n.onclick=function(){if(innerWidth<=700)open(bot)}}d.appendChild(n)});
+if(a&&a.call)[['Call +91 79040 27241','tel:+917904027241']].concat([kinds[2],kinds[3]]).forEach(function(k){var n;if(k[1].indexOf('tel:')==0){n=document.createElement('a');n.href=k[1];n.textContent=k[0]}else{n=way(k,1);n.textContent=n.getAttribute('href').slice(7)}d.appendChild(n)});
 if(!a||a.contact){kinds.forEach(function(k){if(k[1]!='cv')d.appendChild(way(k,1))})}
 if(!a||a.chips)chips(START.slice(0,4));
 /*count*/if(mine&&saved)pass(saved);/*count*/
